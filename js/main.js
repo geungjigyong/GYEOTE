@@ -130,6 +130,43 @@ function bookingText() {
     const f = new FormData(form);
     return ['[곁에 GYEOTE 예약 문의]', '예약자: ' + f.get('name'), '연락처: ' + f.get('phone'), '예식 일시: ' + f.get('date') + ' ' + f.get('time'), '지역: ' + f.get('region'), '예식장 / 홀: ' + f.get('venue'), '축의대: ' + f.get('side'), '예상 하객 수: ' + (f.get('guests') || '미정'), '옵션: ' + optionText(), '한 측 기준 예상 견적: ' + estimateText(), '추가 문의: ' + (f.get('message') || '없음'), '※ 최종 견적 및 예약은 상담 후 확정'].join('\n');
 }
+// 이메일 본문용: 개별 영문 필드를 3개 한글 항목으로 묶어 전송합니다.
+// 메일 제목은 Netlify Notifications에 설정된 제목을 사용합니다.
+function compactBookingData(f) {
+    const val = key => String(f.get(key) || '').trim();
+    const single = key => val(key).replace(/\s+/g, ' ');
+    const rawPhone = single('phone');
+    const digits = rawPhone.replace(/[^0-9]/g, '');
+    const phone = /^010[0-9]{8}$/.test(digits) && /^[0-9\s()-]+$/.test(rawPhone)
+        ? digits.replace(/^(010)(\d{4})(\d{4})$/, '$1-$2-$3') : rawPhone;
+    const date = single('date');
+    const parts = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const dateLabel = parts ? `${parts[1]}. ${parts[2]}. ${parts[3]}. (${['일','월','화','수','목','금','토'][new Date(date + 'T00:00:00Z').getUTCDay()]})` : date;
+    const options = selected();
+    const optionsLabel = !options.length ? '없음' : options.every(o => o.price === null)
+        ? options.map(o => o.name).join(', ') + ' (모두 별도 견적)' : optionText();
+    const data = new URLSearchParams();
+    data.set('form-name', 'gyeote-booking');
+    data.set('bot-field', val('bot-field'));
+    data.set('01. 예약자 정보', [
+        '성함 : ' + single('name'),
+        '연락처 : ' + phone
+    ].join('\n'));
+    data.set('02. 예식 정보', [
+        '예식 일시 : ' + dateLabel + ' ' + single('time'),
+        '예식 지역 : ' + single('region'),
+        '예식장 : ' + single('venue'),
+        '희망 축의대 : ' + single('side'),
+        '예상 하객 수 : ' + (single('guests') ? single('guests') + '명' : '미정')
+    ].join('\n'));
+    data.set('03. 서비스 및 문의', [
+        '예상 견적 : ' + estimateText(),
+        '추가 옵션 : ' + optionsLabel,
+        '기타 문의 : ' + (val('message') || '없음'),
+        '개인정보 수집 및 이용 : ' + val('consent')
+    ].join('\n'));
+    return data;
+}
 form.addEventListener('submit', async event => {
     event.preventDefault();
     if (sending || sent || !form.reportValidity()) return;
@@ -138,10 +175,7 @@ form.addEventListener('submit', async event => {
         return;
     }
     updateEstimate();
-    const data = new FormData(form);
-    // Netlify에 옵션 ID 대신 읽기 쉬운 품목명과 견적을 한 항목으로 전송합니다.
-    data.set('options', optionText());
-    data.set('form-name', 'gyeote-booking');
+    const data = compactBookingData(new FormData(form));
     const fields = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea, button')].filter(el => !el.disabled);
     sending = true;
     fields.forEach(el => { el.disabled = true; });
@@ -153,7 +187,7 @@ form.addEventListener('submit', async event => {
         const response = await fetch('/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(data).toString()
+            body: data.toString()
         });
         if (!response.ok) throw new Error('HTTP ' + response.status);
         sent = true;
@@ -186,3 +220,6 @@ $('#copy-booking').addEventListener('click', async () => {
         status.textContent = '자동 복사가 제한되었습니다. 아래 내용을 직접 선택해 복사해 주세요.';
     }
 });
+
+// 문의 이벤트 연결이 끝난 후에만 접수 버튼 활성화
+submitButton.disabled = false;
