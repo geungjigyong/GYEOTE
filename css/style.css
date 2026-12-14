@@ -581,6 +581,12 @@ p {
   border: 1px solid #fcfaf8;
 }
 
+.about-art h2 {
+  ont-size: clamp(30px,4.3vw,33px);
+  line-height: 1.46;
+  letter-spacing: -.075em;
+}
+
 .about-art .mark {
   font-family: var(--serif);
   font-size: 90px;
