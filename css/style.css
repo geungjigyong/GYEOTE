@@ -134,7 +134,7 @@ p {
 }
 
 .section-head {
-  max-width: 730px;
+  max-width: 900px;
   margin-bottom: 42px;
 }
 
@@ -571,7 +571,7 @@ p {
 }
 
 .about-art {
-  background: radial-gradient(ellipse at 70% 22%,#f7efe6,transparent 60%),#ddd1c7;
+  background: black;
 }
 
 .about-art:before {
@@ -581,20 +581,19 @@ p {
   border: 1px solid #fcfaf8;
 }
 
-.about-art h2 {
-  ont-size: clamp(30px,4.3vw,33px);
-  line-height: 1.46;
-  letter-spacing: -.075em;
+.about-art img {
+  opacity: 0.5;
 }
 
 .about-art .mark {
   font-family: var(--serif);
   font-size: 90px;
   letter-spacing: .12em;
-  color: #775f5e;
+  color: #fff;
   position: relative;
   line-height: 1.25;
   text-align: center;
+  position: absolute;
 }
 
 .about-art .mark small {
@@ -610,7 +609,13 @@ p {
   font-size: 13px;
   letter-spacing: .04em;
   margin-top: 28px;
-  color: var(--muted);
+  color: #fff;
+}
+
+#about h2 {
+  font-size: clamp(30px,4.3vw,33px);
+  line-height: 1.46;
+  letter-spacing: -.075em;
 }
 
 .security-grid {
@@ -894,10 +899,20 @@ p {
 .gallery-stage {
   position: relative;
   background: linear-gradient(120deg,#d9d3ca,#f0ebe4 65%,#d9d0c3);
-  padding: 45px 13% 51px;
-  min-height: 480px;
+  height: 600px;
+  min-height: 0;
   overflow: hidden;
   box-shadow: inset 0 -14px 30px #9a897313;
+}
+
+.gallery-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
 .poster-wall {
@@ -1601,6 +1616,408 @@ dialog::backdrop {
   animation: enter .65s ease both;
 }
 
+
+/* ========================================
+   CUSTOM WEDDING DESIGN
+   Premium Editorial Collection
+======================================== */
+
+#design {
+  --design-ink: #302d2b;
+  --design-accent: #896e70;
+  --design-line: #dcd4cd;
+  --design-paper: #f8f6f2;
+  --design-dark: #403735;
+
+  background: var(--design-paper);
+}
+
+
+/* 01. 섹션 헤드 */
+
+#design .section-head {
+  margin-bottom: 48px;
+}
+
+#design .section-head h2 {
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.4;
+}
+
+#design .section-head p {
+  line-height: 2;
+  word-break: keep-all;
+}
+
+
+/* 02. 핵심 서비스 특징 */
+
+#design .design-keywords {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 40px 0 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--design-line);
+  border-bottom: 1px solid var(--design-line);
+}
+
+#design .design-keywords span {
+  position: relative;
+  padding: 8px 20px;
+  color: var(--design-accent);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  word-break: keep-all;
+}
+
+#design .design-keywords span + span {
+  border-left: 1px solid var(--design-line);
+}
+
+
+/* 03. 전체 디자인 옵션 그리드 */
+
+#design .custom-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  counter-reset: design-card;
+}
+
+
+/* 04. 개별 디자인 카드 */
+
+#design .custom-design-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 340px;
+  padding: clamp(32px, 3.5vw, 60px);
+  border: 1px solid var(--design-line);
+  background: transparent;
+  box-sizing: border-box;
+  counter-increment: design-card;
+  transition: background-color 0.35s ease;
+}
+
+#design .custom-design-card:not(.invitation-card):hover {
+  background: #eee9e3;
+}
+
+
+/* 에디토리얼 넘버링 */
+
+#design .custom-design-card::before {
+  content: counter(design-card, decimal-leading-zero) ".";
+  display: block;
+  margin-bottom: 30px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 54px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  color: #ab948c;
+}
+
+
+/* 05. 영문 소제목 */
+
+#design .design-option-kicker {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--design-accent);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+}
+
+
+/* 06. 품목 타이틀 */
+
+#design .custom-design-card h3 {
+  margin: 0 0 22px;
+  font-family: "Noto Serif KR", serif;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.5;
+  color: var(--design-ink);
+}
+
+
+/* 07. 품목 설명 */
+
+#design .custom-design-card p {
+  max-width: 540px;
+  margin: 0 0 38px;
+  color: var(--muted, #77716d);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.95;
+  word-break: keep-all;
+}
+
+
+/* 08. 세부 제작 옵션 */
+
+#design .design-option-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--design-line);
+}
+
+#design .design-option-detail span {
+  color: var(--design-accent);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   09. 시그니처 청첩장 영역
+======================================== */
+
+#design .invitation-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 100px);
+  min-height: 360px;
+  padding: clamp(40px, 5vw, 80px);
+  margin-bottom: 24px;
+  border: none;
+  background: var(--design-dark);
+}
+
+#design .invitation-card::before {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+  color: #c9b1a8;
+  font-size: 64px;
+}
+
+#design .invitation-card .design-option-kicker {
+  grid-column: 1;
+  color: #d6c0b7;
+}
+
+#design .invitation-card h3 {
+  grid-column: 1;
+  font-size: clamp(32px, 3.4vw, 52px);
+  font-weight: 400;
+  color: #faf5ed;
+}
+
+#design .invitation-card p {
+  grid-column: 1;
+  margin-bottom: 0;
+  color: #e0d6cf;
+  line-height: 2;
+}
+
+#design .invitation-card .design-option-detail {
+  grid-column: 2;
+  grid-row: 2 / 5;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  align-self: stretch;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+
+#design .invitation-card .design-option-detail span {
+  display: block;
+  padding: 20px 0;
+  border-bottom: 1px solid #75645e;
+  color: #eee3da;
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+
+/* ========================================
+   10. 대면 디자인 미팅
+======================================== */
+
+#design .design-consultation {
+  margin-top: 60px;
+  padding: 40px 0;
+  border: none;
+  border-top: 1px solid var(--design-line);
+  border-bottom: 1px solid var(--design-line);
+  background: transparent;
+}
+
+#design .design-consultation .design-option-kicker {
+  margin-bottom: 20px;
+}
+
+#design .design-consultation h3 {
+  margin: 0 0 18px;
+  font-family: "Noto Serif KR", serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+#design .design-consultation p {
+  max-width: 800px;
+  margin: 0;
+  color: var(--muted, #77716d);
+  font-size: 15px;
+  line-height: 2;
+  word-break: keep-all;
+}
+
+
+/* 11. 유료 옵션 안내 */
+
+#design .design-option-notice {
+  margin: 24px 0 0;
+  color: var(--muted, #77716d);
+  font-size: 12px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+
+/* 기존 자동 생성 옵션 숨김 */
+
+#design #options-grid[hidden] {
+  display: none;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+
+  #design .design-keywords {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 0;
+  }
+
+  #design .design-keywords span:nth-child(3) {
+    border-left: none;
+  }
+
+  #design .custom-design-card {
+    padding: 32px;
+    min-height: 320px;
+  }
+
+  #design .invitation-card {
+    padding: 40px;
+    column-gap: 32px;
+  }
+
+  #design .invitation-card .design-option-detail {
+    grid-template-columns: 1fr;
+  }
+
+  #design .invitation-card .design-option-detail span {
+    padding: 10px 0;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+
+  #design .section-head {
+    margin-bottom: 30px;
+  }
+
+  #design .design-keywords {
+    margin: 24px 0 32px;
+    padding: 18px 0;
+  }
+
+  #design .design-keywords span {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  #design .custom-design-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #design .custom-design-card {
+    min-height: 0;
+    padding: 30px 26px;
+  }
+
+  #design .custom-design-card::before {
+    font-size: 42px;
+    margin-bottom: 22px;
+  }
+
+  #design .custom-design-card h3 {
+    font-size: 25px;
+    margin-bottom: 16px;
+  }
+
+  #design .custom-design-card p {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  #design .invitation-card {
+    display: flex;
+    grid-column: 1 / -1;
+    padding: 36px 28px;
+    margin-bottom: 16px;
+  }
+
+  #design .invitation-card h3 {
+    font-size: 32px;
+  }
+
+  #design .invitation-card .design-option-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    margin-top: 12px;
+  }
+
+  #design .invitation-card .design-option-detail span {
+    font-size: 12px;
+    padding: 14px 0;
+  }
+
+  #design .design-consultation {
+    margin-top: 32px;
+    padding: 28px 0;
+  }
+
+  #design .design-consultation p {
+    font-size: 14px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #design .custom-design-card {
+    transition: none;
+  }
+}
+
+
 @keyframes enter {
   from {
     opacity: 0;
@@ -2038,7 +2455,7 @@ dialog::backdrop {
 }
 
 .section-head p {
-  max-width: 650px;
+  max-width: 900px;
 }
 
 .section-head.center p {
@@ -2081,5 +2498,12 @@ dialog::backdrop {
   .feature-kicker {
     font-size: 9px;
     letter-spacing: .05em;
+  }
+}
+
+/* PC 서비스 특징 4열 배치 */
+@media (min-width: 1200px) {
+  .features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -14,7 +14,7 @@ $$('[data-current-price]').forEach(e => e.textContent = base().toLocaleString('k
 $$('[data-price-label]').forEach(e => e.textContent = SITE.promotionActive ? 'OPEN PROMOTION' : 'SIGNATURE RECEPTION');
 $$('[data-regular-note]').forEach(e => e.textContent = SITE.promotionActive ? '출시 이후 예정 정상가 ' + money(SITE.regularPrice) : '한측 기본 대행 서비스');
 $('[data-promo-text]').textContent = SITE.promotionActive ? '천안·아산 출장비 0원 · 오픈 프로모션 ' + money(base()) : '천안·아산 출장비 0원 · 시그니처 리셉션 ' + money(base());
-$('#insurance-note').textContent = SITE.insuranceText;
+// 보험 안내 및 보안 문구는 index.html의 최종 작성 내용을 유지합니다.
 if (!SITE.promotionActive) {
     $('.promo .eyebrow').textContent = 'SIGNATURE RECEPTION';
     $('.promo h2').textContent = '가장 소중한 날, 가장 든든한 곁에.';
@@ -28,10 +28,10 @@ menu.addEventListener('click', () => { const open = $('#nav-links').classList.to
 $$('#nav-links a').forEach(a => a.addEventListener('click', () => { $('#nav-links').classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-label', '메뉴 열기'); }));
 // 03. 웨딩 포스터 갤러리
 const posterHTML = (c) => `<div class="poster ${escapeHTML(c.className)}"><span class="ptop">THE WEDDING DAY</span><div class="poster-pic">${c.image ? `<img src="${escapeHTML(c.image)}" alt="${escapeHTML(c.name)} 포스터 사진" onerror="this.hidden=true;this.style.display='none'">` : ''}</div><div class="pname">${escapeHTML(c.title)}</div><span class="pdate">24 APRIL 2027 · EXAMPLE</span></div>`;
-$('#poster-wall').innerHTML = Array.from({
+if ($('#poster-wall')) $('#poster-wall').innerHTML = Array.from({
     length: 6
 }, (_, i) => posterHTML(COLLECTION[i % 2])).join('');
-$('#collection').innerHTML = COLLECTION.map((c, i) => `<button type="button" data-poster="${i}" aria-label="${c.name} 디자인 확대">${posterHTML(c)}<span class="caption">${c.name} ↗</span></button>`).join('');
+if ($('#collection') && !$('#collection').children.length) $('#collection').innerHTML = COLLECTION.map((c, i) => `<button type="button" data-poster="${i}" aria-label="${c.name} 디자인 확대">${posterHTML(c)}<span class="caption">${c.name} ↗</span></button>`).join('');
 // 04. 유료 옵션 그래픽 및 목록
 const optionArt = (type) => {
     let art = '';
@@ -56,7 +56,7 @@ const optionArt = (type) => {
     }
     return `<svg viewBox="0 0 280 185" aria-hidden="true"><ellipse cx="140" cy="163" rx="110" ry="9" fill="#9a8474" opacity=".12"/>${art}</svg><span class="visual-tag">디자인 예시</span>`;
 };
-$('#options-grid').innerHTML = OPTIONS.map(o => `<article class="option"><div class="option-visual">${optionArt(o.art)}</div><div class="en">${o.en}</div><h3>${o.name}</h3><p>${o.desc}</p><div class="amount">${o.price === null ? '별도 견적' : money(o.price)}</div></article>`).join('');
+if ($('#options-grid') && !$('#options-grid').hidden) $('#options-grid').innerHTML = OPTIONS.map(o => `<article class="option"><div class="option-visual">${optionArt(o.art)}</div><div class="en">${o.en}</div><h3>${o.name}</h3><p>${o.desc}</p><div class="amount">${o.price === null ? '별도 견적' : money(o.price)}</div></article>`).join('');
 $('#form-options').innerHTML = OPTIONS.map(o => `<label class="check-option"><input type="checkbox" name="options" value="${o.id}"><span>${o.name}</span><span>${o.price === null ? '별도 견적' : money(o.price)}</span></label>`).join('');
 // 05. 갤러리 팝업 및 이용 안내
 const dialog = $('#modal');
@@ -64,55 +64,125 @@ let activePoster = 0;
 const showPoster = i => { activePoster = (i + COLLECTION.length) % COLLECTION.length; const c = COLLECTION[activePoster]; $('#modal-content').innerHTML = `<span class="eyebrow">Wedding poster collection / 0${activePoster + 1}</span><h3 id="modal-title">${c.name}</h3>${posterHTML(c)}<p>${c.sub}</p><p class="note">실제 고객 작업물이 아닌 디자인 예시입니다.</p><a class="btn small" href="#reservation" style="margin-top:15px" onclick="document.querySelector('#modal').close()">이 디자인 문의하기</a>`; $('#dialog-nav').hidden = false; if (!dialog.open)
     dialog.showModal(); };
 $$('[data-poster]').forEach(b => b.addEventListener('click', () => showPoster(Number(b.dataset.poster))));
+// 직접 등록한 갤러리 이미지는 그대로 유지하고 클릭/키보드로 확대합니다.
+$$('#collection > img').forEach((img, i) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    if (!img.alt) img.alt = `웨딩 포스터 갤러리 ${i + 1}`;
+    img.setAttribute('aria-label', img.alt + ' 확대');
+    img.style.cursor = 'zoom-in';
+    const openImage = () => {
+        const content = $('#modal-content');
+        content.replaceChildren();
+        const heading = document.createElement('h3');
+        heading.id = 'modal-title';
+        heading.textContent = img.alt;
+        const enlarged = document.createElement('img');
+        enlarged.src = img.currentSrc || img.src;
+        enlarged.alt = img.alt;
+        enlarged.style.cssText = 'display:block;width:100%;max-height:72vh;object-fit:contain;';
+        content.append(heading, enlarged);
+        $('#dialog-nav').hidden = true;
+        if (!dialog.open) dialog.showModal();
+    };
+    img.addEventListener('click', openImage);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openImage(); } });
+});
 $('#prev-poster').addEventListener('click', () => showPoster(activePoster - 1));
 $('#next-poster').addEventListener('click', () => showPoster(activePoster + 1));
 $('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog)
     dialog.close(); });
 const policies = {
-    terms: ['이용 안내', '기본 상품은 한측 축의대, 대표 부부 2인, 180분 기준입니다. 일정과 최종 견적 및 계약은 별도 상담 후 확정됩니다. 운영 조건·결제 방식·책임 범위를 포함한 정식 이용약관은 공개 전 확정할 예정입니다.'], privacy: ['개인정보 안내', '이 페이지에서 작성한 문의 내용은 현재 브라우저 안에서만 처리하며 자체 서버에 저장하지 않습니다. 복사하거나 이메일·카카오톡으로 직접 전송할 경우 해당 서비스에 정보가 전달됩니다. 문의 목적으로 이름, 연락처, 예식 정보와 옵션을 사용합니다. 실제 상담 채널 연결 전에는 개인정보 보유 기간, 파기 방식, 처리 근거 등 정식 개인정보처리방침을 확정해야 합니다.'], refund: ['취소 및 환불 안내', '예약 취소 및 변경에 관한 정식 기준은 확정 전입니다. 계약 체결 전에 고객에게 취소·환불 조건을 명확히 안내하고 동의를 받은 후 진행합니다.']
+    terms: ['이용 안내', '기본 상품은 한측 축의대, 대표 부부 2인, 180분 기준입니다. 일정과 최종 견적 및 계약은 별도 상담 후 확정됩니다. 운영 조건·결제 방식·책임 범위를 포함한 정식 이용약관은 공개 전 확정할 예정입니다.'], privacy: ['개인정보 안내', '예약 가능 일정 확인, 견적 및 상담을 위해 성함, 연락처, 예식 일시·지역·장소, 희망 축의대를 필수로 수집하며, 하객 수, 선택 옵션, 기타 문의는 선택 항목입니다. 문의는 Netlify Forms에 저장되고 운영자 이메일로 전달됩니다. 서비스 제공 과정에서 국외 처리가 발생할 수 있습니다. 미계약 문의는 상담 종료 후 90일 이내 삭제하는 것을 원칙으로 하며, 계약이 체결된 경우 계약 이행 및 관계 법령에 따라 필요한 기간 보관합니다. 필수 정보 수집·이용 동의를 거부할 수 있으나, 동의하지 않으면 이 양식으로 문의를 접수할 수 없습니다. 기타 문의란에는 주민등록번호, 계좌번호 등 불필요한 개인정보를 입력하지 마세요.'], refund: ['취소 및 환불 안내', '예약 취소 및 변경에 관한 정식 기준은 확정 전입니다. 계약 체결 전에 고객에게 취소·환불 조건을 명확히 안내하고 동의를 받은 후 진행합니다.']
 };
 $$('[data-policy]').forEach(b => b.addEventListener('click', () => { const p = policies[b.dataset.policy]; $('#modal-content').innerHTML = `<span class="eyebrow">GYEOTE / information</span><h3 id="modal-title">${p[0]}</h3><p>${p[1]}</p>`; $('#dialog-nav').hidden = true; dialog.showModal(); }));
-// 06. 예약 문의 및 예상 견적
-const form = $('#booking-form'), selected = () => OPTIONS.filter(o => form.querySelector(`input[name="options"][value="${o.id}"]`).checked), total = () => base() + selected().reduce((s, o) => s + (o.price || 0), 0);
-function updateEstimate() { $('#estimate').textContent = money(total()); $('#form-result').classList.remove('show'); $('#send-actions').style.display = 'none'; $('#form-status').textContent = ''; }
-form.addEventListener('input', updateEstimate);
+// 06. 예약 문의 및 예상 견적 (Netlify Forms)
+// 이메일 알림 수신자: Netlify > Forms > Submission notifications에서 설정합니다.
+const form = $('#booking-form');
+const submitButton = $('#submit-booking');
+const status = $('#form-status');
+const result = $('#form-result');
+let sending = false;
+let sent = false;
+const selected = () => OPTIONS.filter(o => form.querySelector(`input[name="options"][value="${o.id}"]`)?.checked);
+const total = () => base() + selected().reduce((sum, o) => sum + (o.price || 0), 0);
+const optionText = () => selected().map(o => `${o.name} (${o.price === null ? '별도 견적' : money(o.price)})`).join(', ') || '없음';
+const estimateText = () => money(total()) + (selected().some(o => o.price === null) ? ' + 별도 견적' : '');
+function updateEstimate() {
+    $('#estimate').textContent = estimateText();
+    form.elements.namedItem('estimated-price').value = estimateText();
+}
+form.addEventListener('input', () => {
+    updateEstimate();
+    if (sending) return;
+    sent = false;
+    submitButton.disabled = false;
+    submitButton.textContent = '예약 문의 접수하기';
+    result.classList.remove('show');
+    status.textContent = '';
+});
 updateEstimate();
 if (SITE.kakaoUrl) {
     $$('[data-kakao]').forEach(a => { a.href = SITE.kakaoUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '카카오톡 상담'; });
-    $('#send-kakao').href = SITE.kakaoUrl;
-    $('#send-kakao').hidden = false;
 }
-if (SITE.email || SITE.kakaoUrl)
-    $('#contact-notice').textContent = '문의 내용을 확인한 후 연결된 상담 채널을 통해 직접 전달해 주세요. 자동 접수나 예약 확정은 이루어지지 않습니다.';
-function bookingText() { const f = new FormData(form); return ['[곁에 GYEOTE 예약 문의]', '예약자: ' + f.get('name'), '연락처: ' + f.get('phone'), '예식 일시: ' + f.get('date') + ' ' + f.get('time'), '지역: ' + f.get('region'), '예식장 / 홀: ' + f.get('venue'), '축의대: ' + f.get('side'), '예상 하객 수: ' + (f.get('guests') || '미정'), '옵션: ' + (selected().map(o => o.name + ' (' + (o.price === null ? '별도 견적' : money(o.price)) + ')').join(', ') || '없음'), '한측 기준 예상 견적: ' + money(total()), '추가 문의: ' + (f.get('message') || '없음'), '※ 천안·아산 출장비 0원 / 별도 견적, 양측, 타지역, 세금 등 최종 조건 상담 필요'].join('\n'); }
-function prepare() { if (!form.reportValidity())
-    return null; const str = bookingText(); $('#form-result').textContent = str; $('#form-result').classList.add('show'); $('#form-status').textContent = '문의 내용을 확인해 주세요. 아직 전송 또는 예약 확정되지 않았습니다.'; if (SITE.email) {
-    const a = $('#send-email');
-    a.hidden = false;
-    a.href = 'mailto:' + SITE.email + '?subject=' + encodeURIComponent('곁에 예약 문의') + '&body=' + encodeURIComponent(str);
-} if (SITE.email || SITE.kakaoUrl) {
-    $('#send-actions').hidden = false;
-    $('#send-actions').style.display = 'flex';
-} return str; }
-form.addEventListener('submit', e => { e.preventDefault(); prepare(); });
-$('#copy-booking').addEventListener('click', async () => { const t = prepare(); if (!t)
-    return; try {
-    await navigator.clipboard.writeText(t);
-    $('#form-status').textContent = '문의 내용을 복사했습니다. 상담 채널에 직접 붙여넣어 주세요.';
+function bookingText() {
+    const f = new FormData(form);
+    return ['[곁에 GYEOTE 예약 문의]', '예약자: ' + f.get('name'), '연락처: ' + f.get('phone'), '예식 일시: ' + f.get('date') + ' ' + f.get('time'), '지역: ' + f.get('region'), '예식장 / 홀: ' + f.get('venue'), '축의대: ' + f.get('side'), '예상 하객 수: ' + (f.get('guests') || '미정'), '옵션: ' + optionText(), '한 측 기준 예상 견적: ' + estimateText(), '추가 문의: ' + (f.get('message') || '없음'), '※ 최종 견적 및 예약은 상담 후 확정'].join('\n');
 }
-catch (e) {
-    const ta = document.createElement('textarea');
-    ta.value = t;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.append(ta);
-    ta.select();
-    let ok = false;
-    try {
-        ok = document.execCommand('copy');
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending || sent || !form.reportValidity()) return;
+    if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]', '0.0.0.0'].includes(location.hostname)) {
+        status.textContent = '현재는 로컬 미리보기입니다. 실제 접수와 이메일 알림은 Netlify 배포 주소에서 테스트해 주세요.';
+        return;
     }
-    catch (e) { }
-    ta.remove();
-    $('#form-status').textContent = ok ? '문의 내용을 복사했습니다.' : '자동 복사가 제한되었습니다. 아래 내용을 직접 선택하여 복사해 주세요.';
-} });
+    updateEstimate();
+    const data = new FormData(form);
+    // Netlify에 옵션 ID 대신 읽기 쉬운 품목명과 견적을 한 항목으로 전송합니다.
+    data.set('options', optionText());
+    data.set('form-name', 'gyeote-booking');
+    const fields = [...form.querySelectorAll('input:not([type="hidden"]), select, textarea, button')].filter(el => !el.disabled);
+    sending = true;
+    fields.forEach(el => { el.disabled = true; });
+    form.setAttribute('aria-busy', 'true');
+    submitButton.textContent = '접수 중…';
+    result.classList.remove('show');
+    status.textContent = '예약 문의를 전송하고 있습니다.';
+    try {
+        const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(data).toString()
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        sent = true;
+        status.textContent = '예약 문의 전송이 완료되었습니다.';
+        result.textContent = '곁에에 문의해 주셔서 감사합니다. 남겨주신 연락처로 상담을 안내드리겠습니다. 문의 접수는 예약 확정이 아닙니다.';
+        result.classList.add('show');
+        form.reset();
+        updateEstimate();
+    } catch (error) {
+        status.textContent = '전송 결과를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요. 이미 접수되었을 수도 있으니 중복 문의에 유의해 주세요.';
+        result.textContent = '입력 내용은 그대로 유지됩니다. 문제가 계속되면 문의 내용을 복사해 주세요.';
+        result.classList.add('show');
+    } finally {
+        sending = false;
+        form.removeAttribute('aria-busy');
+        fields.forEach(el => { el.disabled = false; });
+        submitButton.disabled = sent;
+        submitButton.textContent = sent ? '문의 접수 완료' : '예약 문의 접수하기';
+    }
+});
+$('#copy-booking').addEventListener('click', async () => {
+    if (sending || !form.reportValidity()) return;
+    const text = bookingText();
+    result.textContent = text;
+    result.classList.add('show');
+    try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = '문의 내용을 복사했습니다. 아직 접수되지 않았습니다.';
+    } catch (error) {
+        status.textContent = '자동 복사가 제한되었습니다. 아래 내용을 직접 선택해 복사해 주세요.';
+    }
+});

@@ -6,7 +6,7 @@
 
 // 01. 가격 / 연락처 / 사업자 정보 / 보험 안내
 // promotionActive: true = 오픈가, false = 정상가
-// email, kakaoUrl에는 실제 상담 채널을 입력하세요.
+// email, kakaoUrl은 공개 상담 채널입니다. 예약 접수 알림 수신자는 Netlify 관리자에서 별도 설정합니다.
 const SITE = {
   "promotionActive": true,
   "promotionPrice": 250000,
@@ -29,51 +29,43 @@ const SITE = {
 // 옵션 목록과 예약 예상 견적에 동시에 반영됩니다.
 const OPTIONS = [
   {
-    "id": "ticket",
-    "en": "Custom Meal Ticket",
-    "name": "맞춤 식권",
-    "price": 40000,
-    "desc": "명함 사이즈 · 200매 · 디자인 및 인쇄. 자체 컬렉션 기준, 예식장 사용 가능 여부 사전 확인.",
-    "art": "ticket"
-  },
-  {
-    "id": "card",
-    "en": "Thank You Card",
-    "name": "맞춤 감사 카드",
-    "price": 50000,
-    "desc": "A6 사이즈 · 100매 · 디자인 및 인쇄 제작 포함.",
-    "art": "card"
-  },
-  {
     "id": "invite",
     "en": "Bespoke Invitation",
-    "name": "커스텀 프리미엄 종이 청첩장",
+    "name": "커스텀 청첩장",
     "price": null,
-    "desc": "200매 기준 · 용지, 인쇄 사양 및 후가공 맞춤 상담.",
+    "desc": "엽서형·접지형, 봉투, 라벨, 스티커, 용지 및 후가공 맞춤 상담.",
     "art": "invite"
   },
   {
-    "id": "web",
-    "en": "Digital Thank You",
-    "name": "웹 감사 카드 및 문자 발송",
-    "price": 30000,
-    "desc": "웹 땡큐카드 제작 및 문자 발송 대행. 기본 발송 인원은 상담 후 안내.",
-    "art": "web"
-  },
-  {
-    "id": "mirror",
-    "en": "Wedding Mirror",
-    "name": "커스텀 웨딩 거울",
-    "price": 60000,
-    "desc": "시판 거울에 맞춤 시트지 디자인·제작·부착. 소장용, 규격 사전 협의.",
-    "art": "mirror"
-  },
-  {
-    "id": "custom",
-    "en": "Bespoke Wedding Objects",
-    "name": "각종 웨딩 커스텀 디자인",
+    "id": "ticket",
+    "en": "Custom Meal Ticket",
+    "name": "연회장 식권",
     "price": null,
-    "desc": "웰컴보드, 안내판, 답례품 패키지, 웨딩 소품 등 맞춤 디자인 및 제작.",
+    "desc": "신랑측·신부측, 대인·소인, 규격 및 인쇄 맞춤 상담.",
+    "art": "ticket"
+  },
+  {
+    "id": "xbanner",
+    "en": "Wedding X-Banner",
+    "name": "웨딩 X배너",
+    "price": null,
+    "desc": "맞춤 디자인, 인쇄 및 거치대 상담.",
+    "art": "custom"
+  },
+  {
+    "id": "banner",
+    "en": "Large Banner",
+    "name": "대형 현수막",
+    "price": null,
+    "desc": "규격, 소재 및 대형 인쇄 맞춤 상담.",
+    "art": "custom"
+  },
+  {
+    "id": "map",
+    "en": "Wedding Map",
+    "name": "맞춤 약도 디자인",
+    "price": null,
+    "desc": "청첩장 및 모바일용 맞춤 지도 그래픽.",
     "art": "custom"
   }
 ];
