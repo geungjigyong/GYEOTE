@@ -94,7 +94,7 @@ $('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog)
     dialog.close(); });
 const policies = {
-    terms: ['이용 안내', '기본 상품은 한측 축의대, 대표 부부 2인, 180분 기준입니다. 일정과 최종 견적 및 계약은 별도 상담 후 확정됩니다. 운영 조건·결제 방식·책임 범위를 포함한 정식 이용약관은 공개 전 확정할 예정입니다.'], privacy: ['개인정보 안내', '예약 가능 일정 확인, 견적 및 상담을 위해 성함, 연락처, 예식 일시·지역·장소, 희망 축의대를 필수로 수집하며, 하객 수, 선택 옵션, 기타 문의는 선택 항목입니다. 문의는 Netlify Forms에 저장되고 운영자 이메일로 전달됩니다. 서비스 제공 과정에서 국외 처리가 발생할 수 있습니다. 미계약 문의는 상담 종료 후 90일 이내 삭제하는 것을 원칙으로 하며, 계약이 체결된 경우 계약 이행 및 관계 법령에 따라 필요한 기간 보관합니다. 필수 정보 수집·이용 동의를 거부할 수 있으나, 동의하지 않으면 이 양식으로 문의를 접수할 수 없습니다. 기타 문의란에는 주민등록번호, 계좌번호 등 불필요한 개인정보를 입력하지 마세요.'], refund: ['취소 및 환불 안내', '예약 취소 및 변경에 관한 정식 기준은 확정 전입니다. 계약 체결 전에 고객에게 취소·환불 조건을 명확히 안내하고 동의를 받은 후 진행합니다.']
+    terms: ['이용 안내', '기본 상품은 한측 축의대, 대표 부부 2인, 180분 기준입니다. 일정과 최종 견적 및 계약은 별도 상담 후 확정됩니다. 운영 조건·결제 방식·책임 범위를 포함한 정식 이용약관은 공개 전 확정할 예정입니다.'], privacy: ['개인정보 안내', '예약 가능 일정 확인, 견적 및 상담을 위해 성함, 연락처, 예식 일시·지역·장소, 희망 축의대, 해당 측 예상 하객 수를 필수로 수집하며, 선택 옵션과 기타 문의는 선택 항목입니다. 문의는 Netlify Forms에 저장되고 운영자 이메일로 전달됩니다. 서비스 제공 과정에서 국외 처리가 발생할 수 있습니다. 미계약 문의는 상담 종료 후 90일 이내 삭제하는 것을 원칙으로 하며, 계약이 체결된 경우 계약 이행 및 관계 법령에 따라 필요한 기간 보관합니다. 필수 정보 수집·이용 동의를 거부할 수 있으나, 동의하지 않으면 이 양식으로 문의를 접수할 수 없습니다. 기타 문의란에는 주민등록번호, 계좌번호 등 불필요한 개인정보를 입력하지 마세요.'], refund: ['취소 및 환불 안내', '예약 취소 및 변경에 관한 정식 기준은 확정 전입니다. 계약 체결 전에 고객에게 취소·환불 조건을 명확히 안내하고 동의를 받은 후 진행합니다.']
 };
 $$('[data-policy]').forEach(b => b.addEventListener('click', () => { const p = policies[b.dataset.policy]; $('#modal-content').innerHTML = `<span class="eyebrow">GYEOTE / information</span><h3 id="modal-title">${p[0]}</h3><p>${p[1]}</p>`; $('#dialog-nav').hidden = true; dialog.showModal(); }));
 // 06. 예약 문의 및 예상 견적 (Netlify Forms)
@@ -105,6 +105,37 @@ const status = $('#form-status');
 const result = $('#form-result');
 let sending = false;
 let sent = false;
+const phoneInput = form.elements.namedItem('phone');
+const requiredNote = $('#booking-required-note');
+const requiredTextFields = ['name', 'region', 'venue'].map(name => form.elements.namedItem(name));
+
+// 연락처는 숫자만 유지합니다. 붙여넣은 공백·하이픈도 제거합니다.
+function normalizePhone() {
+    const raw = phoneInput.value;
+    const clean = raw.replace(/[^0-9]/g, '').slice(0, 11);
+    if (raw !== clean) {
+        const cursor = phoneInput.selectionStart;
+        phoneInput.value = clean;
+        if (cursor !== null) {
+            const next = raw.slice(0, cursor).replace(/[^0-9]/g, '').length;
+            phoneInput.setSelectionRange(Math.min(next, clean.length), Math.min(next, clean.length));
+        }
+    }
+}
+function validateBooking() {
+    normalizePhone();
+    requiredTextFields.forEach(el => {
+        el.setCustomValidity(el.value && !el.value.trim() ? '공백이 아닌 내용을 입력해 주세요.' : '');
+    });
+    // validity 상태만 검사하여 입력 중 브라우저 경고창이 뜨지 않도록 합니다.
+    return [...form.elements].every(el => !el.willValidate || el.validity.valid);
+}
+function syncSubmitButton() {
+    if (sending) { submitButton.disabled = true; return; }
+    const valid = validateBooking();
+    submitButton.disabled = sent || !valid;
+    requiredNote.hidden = valid || sent;
+}
 const selected = () => OPTIONS.filter(o => form.querySelector(`input[name="options"][value="${o.id}"]`)?.checked);
 const total = () => base() + selected().reduce((sum, o) => sum + (o.price || 0), 0);
 const optionText = () => selected().map(o => `${o.name} (${o.price === null ? '별도 견적' : money(o.price)})`).join(', ') || '없음';
@@ -113,15 +144,18 @@ function updateEstimate() {
     $('#estimate').textContent = estimateText();
     form.elements.namedItem('estimated-price').value = estimateText();
 }
-form.addEventListener('input', () => {
-    updateEstimate();
+function handleBookingInput() {
     if (sending) return;
     sent = false;
-    submitButton.disabled = false;
+    updateEstimate();
     submitButton.textContent = '예약 문의 접수하기';
     result.classList.remove('show');
     status.textContent = '';
-});
+    syncSubmitButton();
+}
+form.addEventListener('input', handleBookingInput);
+form.addEventListener('change', handleBookingInput);
+window.addEventListener('pageshow', syncSubmitButton);
 updateEstimate();
 if (SITE.kakaoUrl) {
     $$('[data-kakao]').forEach(a => { a.href = SITE.kakaoUrl; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '카카오톡 상담'; });
@@ -169,7 +203,12 @@ function compactBookingData(f) {
 }
 form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (sending || sent || !form.reportValidity()) return;
+    if (sending || sent) return;
+    if (!validateBooking() || !form.reportValidity()) {
+        syncSubmitButton();
+        form.reportValidity();
+        return;
+    }
     if (location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]', '0.0.0.0'].includes(location.hostname)) {
         status.textContent = '현재는 로컬 미리보기입니다. 실제 접수와 이메일 알림은 Netlify 배포 주소에서 테스트해 주세요.';
         return;
@@ -204,12 +243,14 @@ form.addEventListener('submit', async event => {
         sending = false;
         form.removeAttribute('aria-busy');
         fields.forEach(el => { el.disabled = false; });
-        submitButton.disabled = sent;
         submitButton.textContent = sent ? '문의 접수 완료' : '예약 문의 접수하기';
+        syncSubmitButton();
     }
 });
 $('#copy-booking').addEventListener('click', async () => {
-    if (sending || !form.reportValidity()) return;
+    if (sending) return;
+    validateBooking();
+    if (!form.reportValidity()) return;
     const text = bookingText();
     result.textContent = text;
     result.classList.add('show');
@@ -221,5 +262,5 @@ $('#copy-booking').addEventListener('click', async () => {
     }
 });
 
-// 문의 이벤트 연결이 끝난 후에만 접수 버튼 활성화
-submitButton.disabled = false;
+// 필수 항목 입력 및 개인정보 동의가 완료된 경우에만 활성화
+syncSubmitButton();
