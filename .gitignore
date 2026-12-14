@@ -1,0 +1,7 @@
+# macOS 시스템 파일
+.DS_Store
+
+# 로컬 환경 변수 및 비밀 설정
+.env
+.env.*
+!.env.example
