@@ -41,6 +41,8 @@
       <script src="./js/config.js" defer></script>
       <script src="./js/main.js" defer></script>
       <script src="./js/hero-slider.js" defer></script>
+      <script src="./js/review-marquee.js" defer></script>
+      <script src="./js/wedding-timeline.js" defer></script>
 
    </head>
 
@@ -82,34 +84,82 @@
       <div class="wrap nav">
         <a class="logo" href="#top" aria-label="곁에 홈"><strong>곁에</strong><span>GYEOTE</span></a>
         <nav class="nav-links" id="nav-links" aria-label="주 메뉴">
-          <a href="#about">ABOUT</a><a href="#service">SERVICE</a><a href="#gallery">GALLERY</a><a href="#pricing">PRICING</a><a href="#process">PROCESS</a><a href="#faq">FAQ</a>
+          <a href="#about">ABOUT</a><a href="#why">SERVICE</a><a href="#gallery" class="gallery-promo">DESIGN<span class="gallery-promo-tag">계약시 웨딩 포스터 무료!</span></a><a href="#pricing">PRICING</a><a href="#process">PROCESS</a><a href="#faq">FAQ</a>
         </nav>
         <a class="btn small" href="#reservation">예약 문의 <span>↗</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="메뉴 열기"><svg width="27" height="27" viewBox="0 0 27 27" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h21M3 13.5h21M3 20h21"></path></svg></button>
       </div>
     </header>
-    <div class="topline" id="top">
+    <!--
+    <div class="topline" id="top"> 
       <span data-promo-text="">곁에의 첫 시작 · 오픈 프로모션 250,000원</span><a href="#pricing">자세히 보기</a>
     </div>
+    -->
     <main id="main">
       <!-- ==================== 01. 메인 비주얼 / 헤드라인 / 대표 사진 ==================== -->
       <section class="hero" aria-labelledby="hero-title" id="hero">
         <div class="wrap">
           <div class="hero-grid">
             <div class="hero-copy reveal">
-              <span class="eyebrow">GYEOTE · CHEONAN &amp; ASAN</span>
-              <h1 id="hero-title">가장 중요한 날,<br>당신의 <em>곁에</em><br>있어줄게요.</h1>
-              <p class="hero-story">저희 부부도 결혼을 준비하며, 가장 중요한 축의대를 믿고 맡길 든든한 누군가가 필요했습니다. 하지만 저희가 바랐던 방식으로 함께해 줄 곳을 찾기 어려웠습니다.</p>
-              <p class="hero-promise"><strong>그래서, 곁에를 만들었습니다.</strong><br>직접 결혼을 경험한 부부와 디자인 전문 스튜디오의 감각으로, 두 분의 하루를 함께 완성합니다.</p>
-              <!-- 
+              <span class="eyebrow">결혼식 축의 대행 서비스</span>
+              <h1 id="hero-title">가장 중요한 날,<br>당신의 <em>곁에</em> 있어줄게요.</h1>
+              <!-- 메인 후킹 문구 롤링 -->
+              <div id="hero-message-rolling">
+
+                <!-- OPTION A -->
+                <div class="hero-message is-active">
+                  <h3>축의대를 넘어, 웨딩의 완성도까지.</h3>
+                  <p>대표 부부가 직접 운영하는 프리미엄 축의대 서비스.
+                    시각디자인 전문 스튜디오의 감각을 더해
+                    안전한 축의금 관리부터 두 분만의 웨딩 디자인까지 함께합니다.</p>
+                </div>
+
+                <!-- OPTION B -->
+                <div class="hero-message" aria-hidden="true">
+                  <h3>가장 중요한 역할이기에,<br>아무에게나 맡기지 않습니다.</h3>
+                  <p>아르바이트 없이 대표 부부가 직접 운영합니다.
+                    체계적인 보안 시스템과 전문적인 웨딩 디자인으로
+                    예식의 처음부터 마지막까지 함께합니다.</p>
+                </div>
+
+                <!-- OPTION C -->
+                <div class="hero-message" aria-hidden="true">
+                  <h3>축의대에도,<br>프리미엄의 기준이 필요합니다.</h3>
+                  <p>대표 부부 전담 운영, 철저한 보안 시스템,
+                    전문 디자이너의 웨딩 스타일링.
+                    축의대 서비스의 새로운 기준을 만들어갑니다.</p>
+                </div>
+
+                <!-- OPTION D -->
+                <div class="hero-message" aria-hidden="true">
+                  <h3>가족에게는 소중한 순간을,<br>두 분에게는 특별한 하루를.</h3>
+                  <p>믿고 맡길 수 있는 축의대 운영부터
+                    감도 높은 웨딩 디자인까지.
+                    소수 정예 예약제로 오직 한 팀의 결혼식에 집중합니다.</p>
+                </div>
+
+                <!-- 롤링 인디케이터 -->
+                <div class="hero-message-controls">
+                  <button type="button" class="message-dot is-active"
+                    aria-label="첫 번째 문구" aria-pressed="true"></button>
+                  <button type="button" class="message-dot"
+                    aria-label="두 번째 문구" aria-pressed="false"></button>
+                  <button type="button" class="message-dot"
+                    aria-label="세 번째 문구" aria-pressed="false"></button>
+                  <button type="button" class="message-dot"
+                    aria-label="네 번째 문구" aria-pressed="false"></button>
+
+                  <button type="button" class="message-pause"
+                    aria-label="문구 자동 전환 일시정지">Ⅱ</button>
+                </div>
+
+              </div>
               <div class="actions">
                 <a class="btn" href="#reservation">예약 가능 일정 문의 ↗</a><a class="btn outline" href="#service">서비스 자세히 보기</a>
               </div>
-              -->
-              <!--
               <div class="hero-tags">
-                <span>천안·아산 출장비 0원</span><span>대표 부부 전담</span><span>소수정예 예약</span><span>웨딩 디자인 기본 제공</span>
+                <span>천안·아산 전문</span><span>대표 부부 전담</span><span>웨딩 디자인 포스터 기본 제공</span><span>맞춤 디자인 제작</span>
               </div>
-              -->
+              
             </div>
             <!-- 메인 비주얼 이미지 롤링 -->
 
@@ -132,6 +182,12 @@
                   src="assets/main/main_visual08.jpg"
                   alt="웨딩 사진 3"
                   hidden>
+                   
+            <!-- 네 번째 이미지 -->
+            <img class="hero-photo"
+                  src="assets/main/main_visual07.jpg"
+                  alt="웨딩 사진 4"
+                  hidden>
 
             <!-- 이미지 오버레이 -->
             <div class="hero-overlay"></div>
@@ -146,22 +202,73 @@
       </section>
       <!-- ==================== 02. 브랜드 스토리 / 대표 부부 소개 ==================== -->
       <section class="section soft" id="about" aria-labelledby="about-title">
-        <div class="wrap split">
-          <div class="visual about-art">
-             <img src="assets/about/about01.jpg">
-            <div class="mark">곁에<small>GYEOTE</small></div>
-          </div>
-          <div class="split-copy">
-            <span class="eyebrow">A letter from us</span>
-            <h2 id="about-title">가장 믿음직한 사람에게<br>가장 소중한 순간을 보여주고 싶었습니다.</h2>
-            <p>저희도 결혼을 준비하며 고민했습니다.</p>
-            <p>소중한 가족과 가까운 지인들에게 부탁하는 것이 가장 마음 편한 선택이었지만, 축의금을 맡길 만큼 소중하고 믿음직한 사람이라면 더더욱 저희의 결혼식을 온전히 함께해 주었으면 했습니다. 그날의 고민에서 '곁에'가 시작되었습니다.</p>
-            <p>시각디자인 전문 스튜디오를 운영하며 쌓아온 경험과 감각을 바탕으로, 이제는 웨딩이라는 새로운 영역으로 우리의 이야기를 확장합니다. 단순히 축의대를 대신하는 것을 넘어, 두 사람의 취향과 이야기가 담긴 세상에 하나뿐인 웨딩을 만들어가고자 합니다. 작은 소품부터 공간을 채우는 디자인, 그리고 예식의 마지막 순간까지 세심하게 함께하겠습니다.</p>
-            <p>누군가의 결혼식이 아닌, 오롯이 두 사람다운 결혼식이 될 수 있도록.</p>
-            <p class="signature">가장 중요한 날, 가장 중요한 역할을. 당신의 곁에 있어줄게요.<br><small>곁에 대표 부부 드림</small></p>
+  <div class="wrap">
+
+    <div class="about-letter">
+
+      <div class="letter-heading">
+        <span class="eyebrow">
+          GYEOTE WEDDING — A LETTER FROM US
+        </span>
+      </div>
+
+      <div class="letter-grid">
+
+        <!-- 왼쪽 사진 -->
+        <div class="letter-photo">
+          <img src="assets/about/about01.jpg" alt="곁에 대표 부부의 결혼식">
+
+          <div class="letter-brand">
+            <strong>곁에</strong>
+            <span>GYEOTE</span>
+            <small>두 사람의 시작, 그 곁에.</small>
           </div>
         </div>
-      </section>
+
+        <!-- 오른쪽 손글씨 편지 -->
+        <div class="letter-content">
+
+          <span class="letter-label">두 분께 전하는 편지</span>
+
+          <h2 id="about-title">
+            가장 믿음직한 사람에게 가장 소중한 순간을 보여주고 싶었습니다.
+          </h2>
+
+          <p>
+            저희도 결혼을 준비하며 고민했습니다.
+            소중한 가족과 가까운 지인들에게 부탁하는 것이
+            가장 마음 편한 선택이었지만,
+            축의금을 맡길 만큼 소중하고 믿음직한 사람이라면
+            더더욱 저희의 결혼식을 온전히 함께해 주었으면 했습니다.
+            그날의 고민에서 '곁에'가 시작되었습니다.
+          </p>
+
+          <p>
+            시각디자인 전문 스튜디오를 운영하며 쌓아온 경험과 감각을 바탕으로,
+            이제는 웨딩이라는 새로운 영역으로 우리의 이야기를 확장합니다.
+            단순히 축의대를 대신하는 것을 넘어,
+            두 사람의 취향과 이야기가 담긴 세상에 하나뿐인 웨딩을 만들어가고자 합니다.
+            작은 소품부터 공간을 채우는 디자인, 그리고 예식의 마지막 순간까지
+            세심하게 함께하겠습니다.
+          </p>
+
+          <p>
+            누군가의 결혼식이 아닌, 오롯이 두 사람다운 결혼식이 될 수 있도록.
+          </p>
+
+          <p class="letter-promise">
+            가장 중요한 날, 가장 중요한 역할을. 당신의 곁에 있어줄게요.
+          </p>
+
+          <div class="letter-signature">
+            곁에 대표 부부 드림
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
       <!-- ==================== 03. 곁에의 핵심 경쟁력 6가지 ==================== -->
       <section class="section" id="why" aria-labelledby="why-title">
         <div class="wrap">
@@ -263,7 +370,7 @@
           <div>
             <span class="eyebrow">Our first celebration</span>
             <h2 id="promotion-title">두 분의 시작에, 저희의 시작을 함께.</h2>
-            <p>천안·아산 출장비 0원. 웨딩 디자인과 정산 서비스까지 기본 구성으로 함께합니다.</p>
+            <p>천안·아산 전문. 웨딩 디자인과 정산 서비스까지 기본 구성으로 함께합니다.</p>
           </div>
           <div class="promo-price">
             <span class="label" data-price-label="">OPEN PROMOTION</span><strong class="price-main"><b data-current-price="">250,000</b><span> 원</span></strong><span class="note" data-regular-note="">출시 이후 예정 정상가 450,000원</span>
@@ -340,7 +447,134 @@
           <div class="notice" id="insurance-note">사람의 양심에만 의존하지 않습니다. 체계적인 시스템과 확인 가능한 기록으로 신뢰를 증명합니다.</div>
         </div>
       </section>
-      <!-- ==================== 06. 축의금 관리 7단계 ==================== -->
+      <!-- ==================== 06. 예식 당일 진행 타임라인 ==================== -->
+      <section class="section" id="wedding-timeline"
+         aria-labelledby="wedding-timeline-title">
+        <div class="wrap">
+          <div class="section-head">
+            <span class="eyebrow">Service process</span>
+            <h2 id="wedding-timeline-title">
+              예식 당일, 이렇게 함께합니다.
+            </h2>
+            <p>
+              예식 70분 전부터 마무리까지 저희가 챙기겠습니다.
+              아래는 13시 예식 기준 운영 예시입니다.
+            </p>
+          </div>
+
+          <!-- 가로형 타임라인 -->
+          <div class="wedding-flow">
+
+            <!-- 타임라인 이동 효과 -->
+            <div class="wedding-flow-rail" aria-hidden="true">
+              <div class="wedding-flow-progress"></div>
+              <div class="wedding-flow-runner"></div>
+            </div>
+
+            <ol class="wedding-flow-list">
+
+              <li class="wedding-flow-step">
+                <span class="wedding-flow-dot"></span>
+                <time datetime="11:50">11:50</time>
+                <h3>도착 및 세팅</h3>
+                <p>
+                  예식 70분 전 도착<br>
+                  축의대, 카메라, 명패,<br>
+                  포스터 갤러리 및 소품 준비
+                </p>
+              </li>
+
+              <li class="wedding-flow-step">
+                <span class="wedding-flow-dot"></span>
+                <time datetime="12:00">12:00</time>
+                <h3>양가 혼주 안심 미팅</h3>
+                <p>
+                  식장 내 약 10분간 인사<br>
+                  운영 및 인수인계 절차 안내
+                </p>
+              </li>
+
+              <li class="wedding-flow-step">
+                <span class="wedding-flow-dot"></span>
+                <time datetime="12:10">12:10</time>
+                <h3>접수 및 축의금 관리</h3>
+                <p>
+                  식권·답례품 응대<br>
+                  이중 기록 및 보안 밀봉
+                </p>
+              </li>
+
+              <li class="wedding-flow-step">
+                <span class="wedding-flow-dot"></span>
+                <time datetime="13:40">13:40</time>
+                <h3>정산 및 인수인계</h3>
+                <p>
+                  장부와 봉투 대조<br>
+                  지정 인수자 확인 및 서명
+                </p>
+              </li>
+
+              <li class="wedding-flow-step">
+                <span class="wedding-flow-dot"></span>
+                <time datetime="14:20">14:20</time>
+                <h3>회수 및 마무리</h3>
+                <p>
+                  포스터 증정 및 접수대 정리<br>
+                  14:50까지 현장 마무리
+                </p>
+              </li>
+
+            </ol>
+
+          </div>
+
+          <!-- 하단 운영 시간 및 가격 안내 -->
+          <div class="wedding-operation">
+
+            <div class="wedding-operation-item">
+              <span class="eyebrow">Standard operation</span>
+
+              <p class="wedding-operation-label">
+                기본 운영 시간
+              </p>
+
+              <div class="wedding-operation-number">
+                180 <small>min.</small>
+              </div>
+
+              <p class="wedding-operation-desc">
+                기본 운영 3시간
+              </p>
+            </div>
+
+            <div class="wedding-operation-item">
+              <span class="eyebrow">Additional time</span>
+
+              <p class="wedding-operation-label">
+                초과 운영 요금
+              </p>
+
+              <div class="wedding-operation-number">
+                <span>30,000</span> <small>원 / 30분</small>
+              </div>
+
+              <p class="wedding-operation-desc">
+                기본 운영 시간 초과 시 적용
+              </p>
+            </div>
+
+            <ul class="wedding-operation-notes">
+              <li>예식 70분 전 도착 및 세팅</li>
+              <li>인수인계 및 철수까지 진행</li>
+              <li>업체 귀책으로 발생한 지연에는 추가 비용을 청구하지 않습니다.</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </section>
+      <!-- ==================== 07. 축의금 관리 7단계 ==================== -->
       <section class="section soft" id="security-process" aria-labelledby="security-process-title">
         <div class="wrap">
           <div class="section-head center">
@@ -386,57 +620,92 @@
           </div>
         </div>
       </section>
-      <!-- ==================== 07. 2CAM 라이브 영상 ==================== -->
-      <section class="section" id="live-recording" aria-labelledby="live-recording-title">
-        <div class="wrap split">
-          <div class="visual cam-visual">
-            <div class="cam-top">
-              <span>GYEOTE / VIDEO RECORD</span><span>2 CHANNEL</span>
+      <!-- ==================== 08. 곁에 이용 후기 ==================== -->
+      <section class="review-section" id="reviews" aria-labelledby="review-title">
+
+        <div class="review-heading">
+          <span class="eyebrow">Review</span>
+          <h2 id="review-title">곁에 이용 후기</h2>
+        </div>
+
+        <div class="review-viewport" tabindex="0">
+          <div class="review-track">
+
+            <div class="review-group">
+
+              <!-- REVIEW 01 -->
+              <article class="review-card">
+                <div class="review-meta">
+                  <span class="review-region">천안</span>
+                  <span class="review-date">2026.04.</span>
+                </div>
+                <h3>진행이 정말 차분했어요.</h3>
+                <p>정신없는 예식 당일에도 하나씩 정확하게 챙겨주셔서 안심하고 결혼식에 집중할 수 있었어요.</p>
+              </article>
+
+              <!-- REVIEW 02 -->
+              <article class="review-card">
+                <div class="review-meta">
+                  <span class="review-region">아산</span>
+                  <span class="review-date">2026.05.</span>
+                </div>
+                <h3>응대가 정중하고 깔끔했어요.</h3>
+                <p>하객 응대부터 축의금 정리까지 매끄럽게 진행해 주셔서 가족 모두 만족스러웠어요.</p>
+              </article>
+
+              <!-- REVIEW 03 -->
+              <article class="review-card">
+                <div class="review-meta">
+                  <span class="review-region">천안</span>
+                  <span class="review-date">2026.06.</span>
+                </div>
+                <h3>디자인까지 정말 마음에 들었어요.</h3>
+                <p>명패와 포스터의 분위기까지 세심하게 맞춰주신 덕분에 더욱 특별한 결혼식이 되었어요.</p>
+              </article>
+
+              <!-- REVIEW 04 -->
+              <article class="review-card">
+                <div class="review-meta">
+                  <span class="review-region">아산</span>
+                  <span class="review-date">2026.07.</span>
+                </div>
+                <h3>믿고 맡길 수 있어서 좋았어요.</h3>
+                <p>대표님 부부가 직접 함께해 주시니 준비하는 과정부터 마음이 편했고 정산도 깔끔해서 좋았습니다.</p>
+              </article>
+
+              <!-- REVIEW 05 -->
+              <article class="review-card">
+                <div class="review-meta">
+                  <span class="review-region">천안</span>
+                  <span class="review-date">2026.09.</span>
+                </div>
+                <h3>가족과 함께한 소중한 하루.</h3>
+                <p>가족들에게 축의대를 부탁하지 않고 모두 함께 예식을 볼 수 있어서 정말 좋은 선택이었어요.</p>
+              </article>
+
+              <!-- REVIEW 06 -->
+              <article class="review-card">
+                <div class="review-meta">
+                  <span class="review-region">아산</span>
+                  <span class="review-date">2026.10.</span>
+                </div>
+                <h3>마지막까지 세심하게.</h3>
+                <p>예식이 끝난 후 정산과 인계까지 꼼꼼하게 챙겨주시는 모습이 인상 깊었습니다.</p>
+              </article>
+
             </div>
-            <div class="cams">
-              <div class="cam">
-                <svg viewBox="0 0 180 130" aria-hidden="true">
-                  <rect width="180" height="130" fill="#c5bcb2"></rect>
-                  <rect x="20" y="58" width="140" height="59" rx="3" fill="#e5dcd0"></rect>
-                  <circle cx="58" cy="29" r="12" fill="#82756a"></circle>
-                  <path d="M38 65V48q20-24 40 0v17" fill="#55504a"></path>
-                  <circle cx="121" cy="29" r="12" fill="#82756a"></circle>
-                  <path d="M101 65V48q20-24 40 0v17" fill="#55504a"></path>
-                  <rect x="40" y="71" width="42" height="25" fill="#f6f0e6"></rect>
-                  <rect x="111" y="72" width="30" height="24" fill="#807b75"></rect>
-                  <path d="M47 78h28m-28 6h22" stroke="#b3a69a"></path>
-                </svg>
-                <span>CAM 01 · REAR</span>
-              </div>
-              <div class="cam">
-                <svg viewBox="0 0 180 130" aria-hidden="true">
-                  <rect width="180" height="130" fill="#bcb3a9"></rect>
-                  <path d="m8 43 137 6 26 74H18z" fill="#e8dfd2"></path>
-                  <rect x="62" y="61" width="60" height="35" rx="2" fill="#fff8ef" transform="rotate(9 62 61)"></rect>
-                  <path d="m66 63 29 24 26-16" fill="none" stroke="#c5b6a6"></path>
-                  <rect x="96" y="83" width="23" height="10" fill="#a78986" transform="rotate(9 96 83)"></rect>
-                </svg>
-                <span>CAM 02 · SIDE</span>
-              </div>
-            </div>
-            <div class="cam-bottom">
-              <span>운영 영상 구성 예시</span><span>7 DAYS REPLAY</span>
-            </div>
-          </div>
-          <div class="split-copy">
-            <span class="eyebrow">2CAM live recording</span>
-            <h2 id="live-recording-title">맡기고도 안심할 수 있도록,<br>과정까지 보여드립니다.</h2>
-            <p>후면 및 측면 카메라를 설치해 축의대 운영 흐름을 기록하고 유튜브 라이브로 전달합니다.</p>
-            <ul class="plain-list">
-              <li>후면·측면 2CAM 영상 기록</li>
-              <li>실시간 라이브 링크 및 예식 후 7일 다시보기</li>
-              <li>통신 장애 대비 기기 자체 녹화</li>
-            </ul>
-            <p class="note">하객의 개인정보가 노출되지 않도록 촬영 범위를 제한합니다. 현장 통신 또는 예식장 규정에 따라 자체 녹화본으로 대체될 수 있습니다.</p>
+
           </div>
         </div>
+
+        <div class="review-footer">
+          <button type="button" class="review-pause" hidden>
+            Ⅱ 일시정지
+          </button>
+        </div>
+
       </section>
-      <!-- ==================== 08. 3단계 인수인계 ==================== -->
+      <!-- ==================== 09. 3단계 인수인계 ==================== -->
       <section class="section blush" id="handover" aria-labelledby="handover-title">
         <div class="wrap">
           <div class="section-head center">
@@ -462,64 +731,6 @@
             </div>
           </div>
           <p class="note center" style="margin-top:19px">확인 절차가 완료되지 않으면 임의로 인계하지 않으며 계약자와 협의합니다. 모든 사고의 완전한 방지를 보장하는 것은 아닙니다.</p>
-        </div>
-      </section>
-      <!-- ==================== 09. 예식 당일 진행 타임라인 ==================== -->
-      <section class="section" id="wedding-timeline" aria-labelledby="wedding-timeline-title">
-        <div class="wrap">
-          <div class="section-head">
-            <span class="eyebrow">On your wedding day</span>
-            <h2 id="wedding-timeline-title">가족은 축하에, 두 분은 결혼식에.</h2>
-            <p>예식 70분 전부터 마무리까지 저희가 챙기겠습니다. 아래는 13시 예식 기준 운영 예시입니다.</p>
-          </div>
-          <div class="timeline">
-            <ol class="timeline-list">
-              <li>
-                <time>11:50</time>
-                <div>
-                  <h3>예식 70분 전 도착 및 세팅</h3>
-                  <p>축의대, 카메라, 명패, 포스터 갤러리 및 소품 준비</p>
-                </div>
-              </li>
-              <li>
-                <time>12:00</time>
-                <div>
-                  <h3>양가 혼주 안심 미팅</h3>
-                  <p>예식 당일 식장 내 약 10분간 인사 및 운영·인수인계 절차 안내</p>
-                </div>
-              </li>
-              <li>
-                <time>12:10</time>
-                <div>
-                  <h3>하객 접수 및 축의금 관리</h3>
-                  <p>식권·답례품 응대 및 이중 기록, 보안 밀봉</p>
-                </div>
-              </li>
-              <li>
-                <time>13:40</time>
-                <div>
-                  <h3>최종 정산 및 인수인계</h3>
-                  <p>장부와 봉투 대조, 지정 인수자 확인 및 서명</p>
-                </div>
-              </li>
-              <li>
-                <time>14:20</time>
-                <div>
-                  <h3>소품 회수 및 철거</h3>
-                  <p>포스터 증정, 접수대 정리 후 14:50까지 현장 마무리</p>
-                </div>
-              </li>
-            </ol>
-            <div class="time-card">
-              <span class="eyebrow">Standard operation</span>
-              <div class="en">180 <small style="font-size:27px">min.</small></div>
-              <h3>기본 운영 3시간</h3>
-              <p>예식 70분 전 도착부터 인수인계 및 철수까지.</p>
-              <div class="rule" style="margin:22px 0"></div>
-              <h3>초과 30분당 30,000원</h3>
-              <p class="note">업체 귀책으로 발생한 지연에는 추가 비용을 청구하지 않습니다.</p>
-            </div>
-          </div>
         </div>
       </section>
       <!-- ==================== 10. 프리미엄 정산 리포트 / 화환 감사 리스트 ==================== -->

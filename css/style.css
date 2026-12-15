@@ -9,6 +9,22 @@
    01. 디자인 수정: 색상 / 폰트 / 레이아웃
    ==================================================== */
 
+   @font-face {
+    font-family: 'OngleipEoyeonce';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105@1.1/Uiyeun.woff') format('woff');
+    font-weight: normal;
+    font-display: swap;
+}
+
+/* 온글잎 올리폴리끝판왕 */
+@font-face {
+  font-family: "OlliPolli";
+  src: url("../assets/fonts/ollipolli.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --paper: #fcfaf8;
   --white: #fff;
@@ -174,7 +190,7 @@ p {
 }
 
 .btn.outline:hover {
-  background: var(--pink);
+  background: #fff;
 }
 
 .btn.light {
@@ -241,8 +257,8 @@ p {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(252,250,248,.96);
-  border-bottom: 1px solid var(--line);
+  background: #f0ccd27d;
+  border-bottom: 1px solid #f0ccd2;
   backdrop-filter: blur(12px);
 }
 
@@ -262,6 +278,7 @@ p {
   line-height: 1.1;
   flex-shrink: 0;
   min-width: 90px;
+  color: var(--rose-dark);
 }
 
 .logo strong {
@@ -346,7 +363,7 @@ p {
 
 .hero h1 em {
   font-style: normal;
-  color: var(--rose);
+  color: var(--rose-dark);
 }
 
 .hero-copy p {
@@ -368,6 +385,10 @@ p {
   content: '·';
   color: var(--rose);
   margin-right: 6px;
+}
+
+.hero-tags > span:first-child::before {
+  content: none;
 }
 
 .hero-visual {
@@ -490,6 +511,7 @@ p {
 
 .promo p {
   font-size: 12px;
+  margin-top: 20px;
 }
 
 .promo-price .note {
@@ -498,6 +520,10 @@ p {
 }
 
 /* 05. 핵심 경쟁력 / 보안 / 운영 과정 */
+
+#why {
+  background: #fff;
+}
 
 .features {
   display: grid;
@@ -1897,6 +1923,1287 @@ dialog::backdrop {
   display: none;
 }
 
+/* ========================================
+   ABOUT — A LETTER FROM US
+   대표 부부의 손글씨 편지
+======================================== */
+
+#about {
+  background: #faf2ef;
+  padding: 70px 0;
+}
+
+/* 전체 편지지 */
+
+#about .about-letter {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px;
+  background: #fffefa;
+  border: 1px solid #ded5ce;
+  border-radius: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(65, 45, 35, 0.05);
+}
+
+/* 상단 영문 타이틀 */
+
+#about .letter-heading {
+  margin-bottom: 22px;
+}
+
+#about .letter-heading .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #896e70;
+}
+
+/* 사진과 편지 배열 */
+
+#about .letter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
+}
+
+
+/* ========================================
+   왼쪽 사진
+======================================== */
+
+#about .letter-photo {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #302d2b;
+}
+
+#about .letter-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 25% 50%;
+  display: block;
+  aspect-ratio: auto;
+}
+
+#about .letter-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+#about .letter-photo::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 사진 위 브랜드 로고 */
+
+#about .letter-brand {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+
+#about .letter-brand strong {
+  font-family: "Noto Serif KR", serif;
+  font-size: 58px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+}
+
+#about .letter-brand span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 18px;
+  letter-spacing: 0.3em;
+}
+
+#about .letter-brand small {
+  margin-top: 18px;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   오른쪽 편지
+======================================== */
+
+#about .letter-content {
+  min-width: 0;
+  padding: 4px 0;
+  font-family: "OlliPolli", sans-serif;
+  color: #403b37;
+}
+
+/* 인사말 소제목 */
+
+#about .letter-label {
+  display: block;
+  margin-bottom: 20px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #896e70;
+}
+
+/* 메인 인사말 */
+
+#about .letter-content h2 {
+  margin: 0 0 22px;
+  font-family: "OlliPolli", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  word-break: keep-all;
+  color: #302d2b;
+}
+
+/* 손글씨 본문 */
+
+#about .letter-content p {
+  margin: 0 0 16px;
+  font-family: "OlliPolli", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+  word-break: keep-all;
+  color: #403b37;
+}
+
+/* 마지막 강조 문구 */
+
+#about .letter-content .letter-promise {
+  margin-top: 22px;
+  margin-bottom: 18px;
+  font-size: 21px;
+  line-height: 1.8;
+  color: #896e70;
+}
+
+/* 대표 부부 서명 */
+
+#about .letter-signature {
+  padding-top: 4px;
+  font-family: "OlliPolli", sans-serif;
+  font-size: 20px;
+  text-align: left;
+  color: #403b37;
+}
+
+
+/* ========================================
+   TABLET & MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+
+  #about .about-letter {
+    padding: 28px;
+  }
+
+  #about .letter-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #about .letter-photo {
+    max-width: none;
+    aspect-ratio: 1 / 1;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  #about {
+    padding: 40px 0;
+  }
+
+  #about .about-letter {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  #about .letter-heading {
+    margin-bottom: 18px;
+  }
+
+  #about .letter-heading .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  #about .letter-photo {
+    border-radius: 10px;
+  }
+
+  #about .letter-brand strong {
+    font-size: 44px;
+  }
+
+  #about .letter-content h2 {
+    font-size: 23px;
+  }
+
+  #about .letter-content p {
+    font-size: 17px;
+    line-height: 1.85;
+  }
+
+  #about .letter-content .letter-promise {
+    font-size: 19px;
+  }
+
+  #about .letter-signature {
+    font-size: 18px;
+  }
+
+}
+
+
+/* ========================================
+   태블릿 및 모바일 반응형
+======================================== */
+
+@media (max-width: 900px) {
+
+  #about .letter-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  #about .letter-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  #about .letter-content h2 {
+    font-size: 36px;
+  }
+
+  #about .letter-content p {
+    font-size: 26px;
+  }
+
+}
+
+@media (max-width: 640px) {
+
+  #about .about-letter {
+    padding: 22px;
+  }
+
+  #about .letter-heading {
+    margin-bottom: 20px;
+  }
+
+  #about .letter-heading .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  #about .letter-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  #about .letter-photo::before {
+    inset: 14px;
+  }
+
+  #about .letter-brand strong {
+    font-size: 58px;
+  }
+
+  #about .letter-brand span {
+    font-size: 18px;
+  }
+
+  #about .letter-brand small {
+    margin-top: 15px;
+    font-size: 12px;
+  }
+
+  #about .letter-content h2 {
+    font-size: 32px;
+    line-height: 1.4;
+  }
+
+  #about .letter-content p {
+    font-size: 24px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  #about .letter-content .letter-promise {
+    font-size: 28px;
+  }
+
+  #about .letter-signature {
+    font-size: 25px;
+  }
+
+}
+
+/* ========================================
+   HERO MESSAGE ROLLING
+======================================== */
+
+#hero {
+  background:
+  radial-gradient(
+    ellipse at center,
+    #f0ccd2CC 0%,
+    transparent 58%
+  ),
+  radial-gradient(
+    ellipse at center,
+    #f1cfb6CC 0%,
+    transparent 60%
+  ),
+  linear-gradient(
+    110deg,
+    #faf2ef 0%,
+    #f9eeeb 45%,
+    #f4d9da 100%
+  );
+
+  background-size:
+    160% 180%,
+    150% 170%,
+    100% 100%;
+
+  animation: gyeoteMesh 15s ease-in-out infinite alternate;
+}
+
+#hero-message-rolling {
+  display: grid;
+  position: relative;
+  margin-top: 50px;
+}
+
+/* 롤링 문구 */
+
+#hero-message-rolling .hero-message {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease;
+}
+
+#hero-message-rolling .hero-message.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 후킹 타이틀 */
+
+#hero-message-rolling h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  color: #302d2b;
+  margin: 0 0 14px;
+  word-break: keep-all;
+}
+
+/* 본문 설명 */
+
+#hero-message-rolling p {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--muted, #77716d);
+  margin: 0;
+  word-break: keep-all;
+}
+
+/* 인디케이터 */
+
+#hero-message-rolling .hero-message-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+#hero-message-rolling .message-dot {
+  position: relative;
+  width: 12px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: width 0.4s ease;
+}
+
+#hero-message-rolling .message-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+}
+
+#hero-message-rolling .message-dot.is-active {
+  width: 32px;
+}
+
+#hero-message-rolling .message-dot.is-active::after {
+  background: #896e70;
+}
+
+/* 일시정지 버튼 */
+
+#hero-message-rolling .message-pause {
+  border: 0;
+  background: transparent;
+  color: #896e70;
+  font-size: 13px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+/* 모바일 반응형 */
+
+@media (max-width: 640px) {
+
+  #hero-message-rolling {
+    margin-top: 22px;
+  }
+
+  #hero-message-rolling h3 {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  #hero-message-rolling p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+}
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-message-rolling .hero-message,
+  #hero-message-rolling .message-dot {
+    transition: none;
+  }
+}
+
+/* ========================================
+   07. CUSTOMER REVIEW
+   곁에 이용 후기
+======================================== */
+
+#reviews {
+  width: 100%;
+  padding: 80px 0 65px;
+  background: #fff;
+  overflow: hidden;
+
+  --review-gap: 30px;
+  --review-card-width: 350px;
+}
+
+
+/* 상단 타이틀 */
+
+#reviews .review-heading {
+  text-align: center;
+  padding: 0 20px;
+  margin-bottom: 36px;
+}
+
+#reviews .review-heading h2 {
+  font-family: "Noto Serif KR", serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.4;
+  color: #302d2b;
+  margin: 0;
+}
+
+
+/* 전체 롤링 영역 */
+
+#reviews .review-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0 26px;
+}
+
+#reviews .review-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+#reviews .review-track.is-ready {
+  animation: reviewFlow var(--review-duration) linear infinite;
+}
+
+#reviews .review-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--review-gap);
+  padding-right: var(--review-gap);
+}
+
+
+/* 후기 박스 */
+
+#reviews .review-card {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: var(--review-card-width);
+  min-height: 190px;
+  padding: 25px 24px 26px;
+
+  background: #fffafa;
+  border: 1px solid #f0e5e3;
+  border-radius: 16px;
+
+  box-shadow: 0 5px 16px rgba(53, 40, 33, 0.055);
+
+  font-family: "Noto Sans KR", sans-serif;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* 지역 태그 및 예식 날짜 */
+
+#reviews .review-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#reviews .review-region {
+  display: inline-block;
+  padding: 3px 10px;
+
+  background: #fbf2ee;
+  /* border: 1px solid #f0e5e3; */
+  border-radius: 3px;
+
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #80696a;
+}
+
+#reviews .review-date {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+  color: #9b938e;
+}
+
+
+/* 후기 제목 */
+
+#reviews .review-card h3 {
+  margin: 17px 0 12px;
+
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.055em;
+  color: #302d2b;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* 후기 본문 — 최대 3줄 */
+
+#reviews .review-card p {
+  margin: 0;
+
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: -0.025em;
+  color: #77716d;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* 마우스 오버 효과 */
+
+@media (hover: hover) {
+
+  #reviews .review-viewport:has(.review-card:hover) .review-track {
+    animation-play-state: paused;
+  }
+
+  #reviews .review-card:hover {
+    background: #ffffff;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(53, 40, 33, 0.08);
+  }
+
+}
+
+
+/* 무한 롤링 애니메이션 */
+
+@keyframes reviewFlow {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(var(--review-distance));
+  }
+
+}
+
+
+/* 일시정지 */
+
+#reviews .review-track.is-paused,
+#reviews .review-viewport:focus-visible .review-track {
+  animation-play-state: paused;
+}
+
+#reviews .review-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  gap: 15px;
+}
+
+#reviews .review-sample {
+  font-size: 11px;
+  color: #9b938e;
+}
+
+#reviews .review-pause {
+  margin-left: auto;
+  border: 0;
+  padding: 5px;
+  background: transparent;
+  font-size: 12px;
+  color: #896e70;
+  cursor: pointer;
+}
+
+#reviews .review-pause[hidden] {
+  display: none;
+}
+
+
+/* ========================================
+   TABLET & MOBILE
+======================================== */
+
+@media (max-width: 1024px) {
+
+  #reviews {
+    --review-gap: 24px;
+    --review-card-width: 320px;
+    padding: 65px 0 50px;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  #reviews {
+    --review-gap: 16px;
+    --review-card-width: 280px;
+    padding: 45px 0 35px;
+  }
+
+  #reviews .review-heading {
+    margin-bottom: 24px;
+  }
+
+  #reviews .review-heading h2 {
+    font-size: 28px;
+  }
+
+  #reviews .review-card {
+    padding: 22px;
+    min-height: 185px;
+    border-radius: 12px;
+  }
+
+  #reviews .review-card h3 {
+    font-size: 16px;
+  }
+
+  #reviews .review-card p {
+    font-size: 13px;
+  }
+
+  #reviews .review-footer {
+    padding: 0 20px;
+  }
+
+}
+
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #reviews .review-track.is-ready {
+    animation: none;
+    transform: none;
+  }
+
+  #reviews .review-viewport {
+    overflow-x: auto;
+  }
+
+  #reviews .review-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  #reviews .review-card {
+    transition: none;
+  }
+
+  #reviews .review-pause {
+    display: none;
+  }
+
+}
+
+/* ========================================
+   WEDDING DAY TIMELINE
+======================================== */
+
+#wedding-timeline {
+  --timeline-color: #a47c80;
+  --timeline-line: #dfd2d1;
+  --timeline-dot: #d8bdbf;
+  --timeline-progress: 100%;
+  background: #fff;
+}
+
+
+/* 타임라인 전체 영역 */
+
+#wedding-timeline .wedding-flow {
+  position: relative;
+  margin: 65px 0 55px;
+}
+
+
+/* 가로 연결선 */
+
+#wedding-timeline .wedding-flow-rail {
+  position: absolute;
+  top: 7px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--timeline-line);
+}
+
+
+/* 이동하면서 채워지는 연결선 */
+
+#wedding-timeline .wedding-flow-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--timeline-progress);
+  height: 2px;
+  background: var(--timeline-color);
+}
+
+
+/* 왼쪽에서 오른쪽으로 이동하는 동그라미 */
+
+#wedding-timeline .wedding-flow-runner {
+  position: absolute;
+  top: 50%;
+  left: var(--timeline-progress);
+
+  width: 24px;
+  height: 24px;
+
+  border: 2px solid var(--timeline-color);
+  border-radius: 50%;
+  background: #faf8f6;
+
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+#wedding-timeline .wedding-flow-runner::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--timeline-color);
+  border-radius: 50%;
+}
+
+
+/* 타임라인 5단 가로 배열 */
+
+#wedding-timeline .wedding-flow-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#wedding-timeline .wedding-flow-step {
+  position: relative;
+  text-align: center;
+  padding: 0 12px;
+  min-width: 0;
+}
+
+
+/* 각 시간 지점의 동그라미 */
+
+#wedding-timeline .wedding-flow-dot {
+  position: relative;
+  display: block;
+
+  width: 15px;
+  height: 15px;
+  margin: 0 auto 28px;
+
+  border-radius: 50%;
+  background: var(--timeline-color);
+
+  transition: background-color 0.4s ease;
+}
+
+
+/* 시간 */
+
+#wedding-timeline .wedding-flow-step time {
+  display: block;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  font-weight: 500;
+
+  color: var(--timeline-color);
+  margin-bottom: 12px;
+}
+
+
+/* 타임라인 제목 */
+
+#wedding-timeline .wedding-flow-step h3 {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: clamp(15px, 1.3vw, 20px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.5;
+
+  margin: 0 0 12px;
+  color: #302d2b;
+}
+
+
+/* 타임라인 본문 */
+
+#wedding-timeline .wedding-flow-step p {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: -0.035em;
+  word-break: keep-all;
+
+  color: #827976;
+  margin: 0;
+}
+
+
+/* 동그라미가 지나가기 전 상태 */
+
+#wedding-timeline
+.wedding-flow.is-animating
+.wedding-flow-step:not(.is-active)
+.wedding-flow-dot {
+  background: var(--timeline-dot);
+}
+
+
+/* ========================================
+   하단 운영 안내 박스
+======================================== */
+
+#wedding-timeline .wedding-operation {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  align-items: center;
+  gap: 35px;
+
+  padding: 38px 42px;
+
+  background: #f7eeed;
+  border: 1px solid #e7dada;
+  border-radius: 22px;
+
+  box-shadow: 0 4px 18px rgba(53, 40, 33, 0.035);
+}
+
+
+/* 운영 안내 각 영역 */
+
+#wedding-timeline .wedding-operation-item {
+  padding-right: 30px;
+  border-right: 1px solid #e2d4d3;
+  text-align: center;
+}
+
+#wedding-timeline .wedding-operation-label {
+  margin: 22px 0 8px;
+  font-size: 14px;
+  color: #827976;
+}
+
+
+/* 180 min. / 30,000원 */
+
+#wedding-timeline .wedding-operation-number {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(38px, 3.5vw, 70px);
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: #62494b;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+}
+
+#wedding-timeline .wedding-operation-number span {
+  font-size: clamp(38px, 3.5vw, 40px);
+}
+
+#wedding-timeline .wedding-operation-number small {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+#wedding-timeline .wedding-operation-desc {
+  font-size: 14px;
+  color: #827976;
+  margin: 12px 0 0;
+}
+
+
+/* 우측 체크리스트 */
+
+#wedding-timeline .wedding-operation-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#wedding-timeline .wedding-operation-notes li {
+  position: relative;
+  padding-left: 34px;
+
+  font-size: 14px;
+  line-height: 1.7;
+  color: #574b49;
+  word-break: keep-all;
+}
+
+#wedding-timeline .wedding-operation-notes li::before {
+  content: "✓";
+
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  border-radius: 50%;
+  background: #ead6d6;
+  color: #a47c80;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+
+  #wedding-timeline .wedding-flow-step {
+    padding: 0 6px;
+  }
+
+  #wedding-timeline .wedding-flow-step p {
+    font-size: 12px;
+  }
+
+  #wedding-timeline .wedding-operation {
+    gap: 24px;
+    padding: 30px;
+  }
+
+  #wedding-timeline .wedding-operation-item {
+    padding-right: 20px;
+  }
+
+  #wedding-timeline .wedding-operation-number {
+    font-size: 36px;
+  }
+
+  #wedding-timeline .wedding-operation-number small {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE — 세로형 타임라인
+======================================== */
+
+@media (max-width: 767px) {
+
+  #wedding-timeline .wedding-flow {
+    margin: 35px 0;
+  }
+
+  #wedding-timeline .wedding-flow-rail {
+    display: none;
+  }
+
+  #wedding-timeline .wedding-flow-list {
+    grid-template-columns: 1fr;
+  }
+
+  #wedding-timeline .wedding-flow-step {
+    text-align: left;
+    padding: 0 0 32px 35px;
+  }
+
+  #wedding-timeline .wedding-flow-step:last-child {
+    padding-bottom: 0;
+  }
+
+  /* 모바일 세로 연결선 */
+
+  #wedding-timeline .wedding-flow-step:not(:last-child)::before {
+    content: "";
+
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    bottom: -12px;
+
+    width: 1px;
+    background: var(--timeline-line);
+  }
+
+  #wedding-timeline .wedding-flow-dot {
+    position: absolute;
+    top: 6px;
+    left: 0;
+
+    width: 13px;
+    height: 13px;
+    margin: 0;
+  }
+
+  #wedding-timeline .wedding-flow-step time {
+    font-size: 25px;
+    margin-bottom: 6px;
+  }
+
+  #wedding-timeline .wedding-flow-step h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  #wedding-timeline .wedding-flow-step p {
+    font-size: 13px;
+  }
+
+  /* 모바일에서는 운영 안내 세로 배열 */
+
+  #wedding-timeline .wedding-operation {
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    padding: 25px;
+    border-radius: 16px;
+  }
+
+  #wedding-timeline .wedding-operation-item {
+    padding: 0 0 24px;
+    border-right: 0;
+    border-bottom: 1px solid #e2d4d3;
+  }
+
+  #wedding-timeline .wedding-operation-number {
+    font-size: 46px;
+  }
+
+  #wedding-timeline .wedding-operation-notes {
+    gap: 12px;
+  }
+
+}
+
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #wedding-timeline .wedding-flow-dot {
+    transition: none;
+  }
+
+}
+
+/* 갤러리 메뉴 프로모션 태그 */
+
+.gallery-promo {
+  position: relative;
+  overflow: visible;
+}
+
+.gallery-promo-tag {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 10;
+
+  padding: 5px 12px;
+  background: #b78085;
+  color: #ffffff;
+
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+
+  border-radius: 30px;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+
+  pointer-events: none;
+
+  animation: galleryTagFloat 2.5s ease-in-out infinite;
+}
+
+
+/* 말풍선 상단 삼각형 */
+
+.gallery-promo-tag::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+
+  width: 10px;
+  height: 10px;
+
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+
+/* 자연스러운 위아래 움직임 */
+
+@keyframes galleryTagFloat {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+
+/* 움직임 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-promo-tag {
+    animation: none;
+    transform: translateX(-50%);
+  }
+}
 
 /* ========================================
    TABLET
@@ -2396,12 +3703,12 @@ dialog::backdrop {
 }
 
 .hero h1 {
-  font-size: clamp(35px,4.15vw,58px);
+  font-size: clamp(35px,4.15vw,50px);
   line-height: 1.34;
 }
 
 .hero-copy p.hero-story {
-  margin-top: 22px;
+  margin-top: 40px;
   max-width: 440px;
   line-height: 1.85;
 }
@@ -2506,4 +3813,36 @@ dialog::backdrop {
   .features {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+/* 메인 비주얼 그라디언트 움직임 */
+@keyframes gyeoteMesh {
+
+  0% {
+    background-position:
+      0% 100%,
+      15% 0%,
+      0% 0%;
+  }
+
+  33% {
+    background-position:
+      45% 20%,
+      95% 80%,
+      0% 0%;
+  }
+
+  66% {
+    background-position:
+      100% 70%,
+      35% 100%,
+      0% 0%;
+  }
+
+  100% {
+    background-position:
+      20% 0%,
+      80% 30%,
+      0% 0%;
+  }
+
 }
