@@ -1049,6 +1049,7 @@ p {
 .gallery-facts div {
   padding: 20px 16px;
   border-right: 1px solid #d8c8c5;
+  line-height: 1.2;
 }
 
 .gallery-facts div:last-child {
@@ -1062,6 +1063,7 @@ p {
   color: var(--rose-dark);
   font-weight: 500;
   line-height: 1.15;
+  margin-bottom: 10px;
 }
 
 .gallery-facts span {
@@ -1069,11 +1071,14 @@ p {
   color: var(--muted);
 }
 
+.gallery-facts span.txt {
+  font-family: var(--sans);
+}
+
 .collection {
   display: grid;
   grid-template-columns: repeat(6,1fr);
   gap: 15px;
-  margin-top: 25px;
 }
 
 .collection button {
@@ -3845,4 +3850,148 @@ dialog::backdrop {
       0% 0%;
   }
 
+}
+
+
+/* ========================================
+   DESIGN COLLECTION POPUP
+======================================== */
+
+/* 갤러리 이미지 버튼 */
+#collection > button {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+/* 갤러리 이미지 */
+#collection > button img {
+  display: block;
+  width: 100%;
+  transition: opacity .25s ease;
+  cursor: zoom-in;
+}
+
+#collection > button:hover img {
+  opacity: .8;
+}
+
+/* 이미지 팝업 - 화면 정중앙 */
+#modal.collection-view {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: fit-content;
+  max-width: 90vw;
+  max-height: 80vh;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* 옅은 딤드 배경 */
+#modal.collection-view::backdrop {
+  background: rgba(0, 0, 0, .35);
+  backdrop-filter: none;
+}
+
+/* 팝업 내부 영역 */
+#modal.collection-view .dialog-inner {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* 팝업 콘텐츠 */
+#modal.collection-view .dialog-body {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* 확대 이미지 */
+#modal.collection-view .collection-enlarged {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 80vh;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* X 닫기 버튼 */
+#modal.collection-view .dialog-close {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  float: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .25);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  transition: background .2s ease;
+}
+
+#modal.collection-view .dialog-close:hover {
+  background: rgba(0, 0, 0, .5);
+}
+
+/* 기존 이전·다음 버튼 숨기기 */
+#modal.collection-view .dialog-nav {
+  display: none;
+}
+
+/* 팝업 활성화 시 스크롤 방지 */
+body:has(#modal.collection-view[open]) {
+  overflow: hidden;
+}
+
+/* 팝업 등장 효과 */
+#modal.collection-view[open] {
+  animation: collectionPopupIn .25s ease-out;
+}
+
+@keyframes collectionPopupIn {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  #modal.collection-view,
+  #modal.collection-view .collection-enlarged {
+    max-width: 94vw;
+    max-height: 75vh;
+  }
 }
