@@ -44,6 +44,7 @@
       <script src="./js/review-marquee.js" defer></script>
       <script src="./js/wedding-timeline.js" defer></script>
       <script src="./js/collection.js" defer></script>
+       <script src="./js/design-showroom.js" defer></script>
 
    </head>
 
@@ -1033,22 +1034,20 @@
       <!-- CUSTOM WEDDING DESIGN -->
       <section class="section" id="design" aria-labelledby="design-title">
         <div class="wrap">
-
-          <!-- 섹션 타이틀 -->
-          <div class="section-head">
-            <span class="eyebrow">Custom wedding design<br>by DESIGN 긍지굥 STUDIO</span>
-            <h2 id="design-title">
-              세상에 단 하나뿐인,<br>
-              두 분만의 웨딩을 디자인합니다.
-            </h2>
-            <p>
-              시각디자인 전문 스튜디오 긍지굥이 만드는 프리미엄 웨딩 디자인.<br>
-              정해진 템플릿이 아닌, 두 분의 취향과 이야기를 담은 1:1 맞춤 디자인을 진행합니다.<br>
-              디자인 기획부터 용지 선택, 프리미엄 인쇄, 다양한 후가공까지 모든 디테일을 커스텀할 수 있습니다.
-            </p>
+          <!-- 프리미엄 디자인 소개 -->
+          <div class="design-heading">
+            <div class="section-head">
+              <span class="eyebrow">Premium Design Atelier<br>by DESIGN 긍지굥 STUDIO</span>
+              <h2 id="design-title">두 분의 취향이,<br>웨딩의 모든 순간에 닿도록.</h2>
+              <p>
+                시각디자인 전문 스튜디오 긍지굥이 만드는 프리미엄 웨딩 디자인.<br>
+                정해진 템플릿이 아닌, 두 분의 취향과 이야기를 담은 1:1 맞춤 디자인을 진행합니다.<br>
+                디자인 기획부터 용지 선택, 프리미엄 인쇄, 다양한 후가공까지 모든 디테일을 커스텀할 수 있습니다.
+              </p>
+            </div>
+            <div class="design-paid-label">OPTIONAL DESIGN SERVICE<span>유료 추가 옵션</span></div>
           </div>
 
-          <!-- 디자인 서비스 핵심 특징 -->
           <div class="design-keywords">
             <span>1:1 프리미엄 맞춤 디자인</span>
             <span>프리미엄 인쇄 및 제작</span>
@@ -1056,113 +1055,262 @@
             <span>대면 디자인 미팅 1회 가능</span>
           </div>
 
-          <!-- 디자인 유료 옵션 -->
-          <div class="custom-design-grid">
-
-            <!-- 01. 청첩장 -->
-            <article class="custom-design-card invitation-card">
-              <span class="design-option-kicker">
-                01 · WEDDING INVITATION
-              </span>
-
-              <h3>커스텀 청첩장</h3>
-
-              <p>
-                정해진 형태나 디자인에 얽매이지 않고,
-                두 분의 취향과 이야기를 담아 처음부터 설계하는 맞춤 청첩장입니다.
-                용지부터 패키지, 후가공까지 자유롭게 구성할 수 있습니다.
-              </p>
-
-              <div class="design-option-detail">
-                <span>엽서형 청첩장</span>
-                <span>접지형 청첩장</span>
-                <span>맞춤 봉투</span>
-                <span>라벨 및 스티커</span>
-                <span>특수지</span>
-                <span>박 · 형압 등 후가공</span>
+          <!-- 30:70 디자인 쇼룸 -->
+          <div class="design-showroom" data-design-showroom>
+            <div class="design-menu" hidden>
+              <div class="design-menu-label">DESIGN COLLECTION <span>01 — 05</span></div>
+              <div class="design-tabs" role="tablist" aria-label="웨딩 디자인 품목" aria-orientation="vertical">
+                <button class="design-tab is-active" type="button" role="tab"
+                        id="design-tab-01" aria-controls="design-panel-01" aria-selected="true" tabindex="0">
+                  <span class="design-tab-number">01.</span>
+                  <span class="design-tab-text"><strong>커스텀 청첩장</strong><small>WEDDING INVITATION</small></span>
+                  <span class="design-tab-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="design-tab" type="button" role="tab"
+                        id="design-tab-02" aria-controls="design-panel-02" aria-selected="false" tabindex="-1">
+                  <span class="design-tab-number">02.</span>
+                  <span class="design-tab-text"><strong>연회장 식권</strong><small>MEAL TICKET</small></span>
+                  <span class="design-tab-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="design-tab" type="button" role="tab"
+                        id="design-tab-03" aria-controls="design-panel-03" aria-selected="false" tabindex="-1">
+                  <span class="design-tab-number">03.</span>
+                  <span class="design-tab-text"><strong>웨딩 X배너</strong><small>X-BANNER</small></span>
+                  <span class="design-tab-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="design-tab" type="button" role="tab"
+                        id="design-tab-04" aria-controls="design-panel-04" aria-selected="false" tabindex="-1">
+                  <span class="design-tab-number">04.</span>
+                  <span class="design-tab-text"><strong>대형 현수막</strong><small>LARGE BANNER</small></span>
+                  <span class="design-tab-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="design-tab" type="button" role="tab"
+                        id="design-tab-05" aria-controls="design-panel-05" aria-selected="false" tabindex="-1">
+                  <span class="design-tab-number">05.</span>
+                  <span class="design-tab-text"><strong>맞춤 약도 디자인</strong><small>WEDDING MAP</small></span>
+                  <span class="design-tab-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="design-tab" type="button" role="tab"
+                        id="design-tab-06" aria-controls="design-panel-06" aria-selected="false" tabindex="-1">
+                  <span class="design-tab-number">06.</span>
+                  <span class="design-tab-text"><strong>웨딩 포스터 맞춤 디자인</strong><small>CUSTOM WEDDING POSTER</small></span>
+                  <span class="design-tab-arrow" aria-hidden="true">↗</span>
+                </button>
               </div>
-            </article>
+            </div>
 
-            <!-- 02. 식권 -->
-            <article class="custom-design-card">
-              <span class="design-option-kicker">
-                02 · MEAL TICKET
-              </span>
+            <div class="design-panels">
+              <!-- 01. 커스텀 청첩장 -->
+              <article class="design-panel" id="design-panel-01" role="tabpanel" aria-labelledby="design-tab-01" tabindex="0">
+                <div class="design-panel-top">
+                  <span class="design-panel-number">01.</span>
+                  <span class="design-panel-counter">01 / 05</span>
+                </div>
+                <div class="design-panel-body">
+                  <div class="design-panel-copy">
+                    <span class="design-option-kicker">WEDDING INVITATION</span>
+                    <h3>커스텀 청첩장</h3>
+                    <p>정해진 형태나 디자인에 얽매이지 않고, 두 분의 취향과 이야기를 담아 처음부터 설계하는 맞춤 청첩장입니다. 용지부터 패키지, 후가공까지 자유롭게 구성할 수 있습니다.</p>
+                    <div class="design-option-detail">
+                      <span>엽서형 청첩장</span>
+                      <span>접지형 청첩장</span>
+                      <span>맞춤 봉투</span>
+                      <span>라벨 및 스티커</span>
+                      <span>특수지</span>
+                      <span>박 · 형압 등 후가공</span>
+                    </div>
+                  </div>
+                  <figure class="design-product-image">
+                    <span class="design-image-placeholder" aria-hidden="true">GYEOTE<br><small>WEDDING INVITATION</small></span>
+                    <img src="assets/design/design01.jpg" alt="커스텀 청첩장 디자인 예시" decoding="async">
+                  </figure>
+                </div>
+                <div class="design-panel-footer">
+                  <span>DESIGNED EXCLUSIVELY FOR YOU</span>
+                  <span>맞춤 제작 · 별도 견적</span>
+                </div>
+              </article>
+              <!-- 02. 연회장 식권 -->
+              <article class="design-panel" id="design-panel-02" role="tabpanel" aria-labelledby="design-tab-02" tabindex="0">
+                <div class="design-panel-top">
+                  <span class="design-panel-number">02.</span>
+                  <span class="design-panel-counter">02 / 05</span>
+                </div>
+                <div class="design-panel-body">
+                  <div class="design-panel-copy">
+                    <span class="design-option-kicker">MEAL TICKET</span>
+                    <h3>연회장 식권</h3>
+                    <p>예식의 전체적인 디자인 컨셉과 통일감을 이루는 맞춤 연회장 식권을 제작합니다.</p>
+                    <div class="design-option-detail">
+                      <span>신랑측 · 신부측</span>
+                      <span>대인 · 소인 구분</span>
+                      <span>맞춤 규격 및 인쇄</span>
+                    </div>
+                  </div>
+                  <figure class="design-product-image">
+                    <span class="design-image-placeholder" aria-hidden="true">GYEOTE<br><small>MEAL TICKET</small></span>
+                    <img src="assets/design/design02.jpg" alt="연회장 식권 디자인 예시" decoding="async">
+                  </figure>
+                </div>
+                <div class="design-panel-footer">
+                  <span>DESIGNED EXCLUSIVELY FOR YOU</span>
+                  <span>맞춤 제작 · 별도 견적</span>
+                </div>
+              </article>
+              <!-- 03. 웨딩 X배너 -->
+              <article class="design-panel" id="design-panel-03" role="tabpanel" aria-labelledby="design-tab-03" tabindex="0">
+                <div class="design-panel-top">
+                  <span class="design-panel-number">03.</span>
+                  <span class="design-panel-counter">03 / 05</span>
+                </div>
+                <div class="design-panel-body">
+                  <div class="design-panel-copy">
+                    <span class="design-option-kicker">X-BANNER</span>
+                    <h3>웨딩 X배너</h3>
+                    <p>두 분의 사진과 메시지를 담아 하객을 맞이하는 웰컴 배너를 디자인합니다.</p>
+                    <div class="design-option-detail">
+                      <span>맞춤 디자인</span>
+                      <span>배너 인쇄</span>
+                      <span>거치대</span>
+                    </div>
+                  </div>
+                  <figure class="design-product-image">
+                    <span class="design-image-placeholder" aria-hidden="true">GYEOTE<br><small>X-BANNER</small></span>
+                    <img src="assets/design/design03.jpg" alt="웨딩 X배너 디자인 예시" decoding="async">
+                  </figure>
+                </div>
+                <div class="design-panel-footer">
+                  <span>DESIGNED EXCLUSIVELY FOR YOU</span>
+                  <span>맞춤 제작 · 별도 견적</span>
+                </div>
+              </article>
+              <!-- 04. 대형 현수막 -->
+              <article class="design-panel" id="design-panel-04" role="tabpanel" aria-labelledby="design-tab-04" tabindex="0">
+                <div class="design-panel-top">
+                  <span class="design-panel-number">04.</span>
+                  <span class="design-panel-counter">04 / 05</span>
+                </div>
+                <div class="design-panel-body">
+                  <div class="design-panel-copy">
+                    <span class="design-option-kicker">LARGE BANNER</span>
+                    <h3>대형 현수막</h3>
+                    <p>웨딩홀의 공간과 분위기에 맞춰 두 분만의 개성이 담긴 대형 현수막을 제작합니다.</p>
+                    <div class="design-option-detail">
+                      <span>맞춤 규격</span>
+                      <span>소재 선택</span>
+                      <span>대형 인쇄</span>
+                    </div>
+                  </div>
+                  <figure class="design-product-image">
+                    <span class="design-image-placeholder" aria-hidden="true">GYEOTE<br><small>LARGE BANNER</small></span>
+                    <img src="assets/design/design04.jpg" alt="대형 현수막 디자인 예시" decoding="async">
+                  </figure>
+                </div>
+                <div class="design-panel-footer">
+                  <span>DESIGNED EXCLUSIVELY FOR YOU</span>
+                  <span>맞춤 제작 · 별도 견적</span>
+                </div>
+              </article>
+              <!-- 05. 맞춤 약도 디자인 -->
+              <article class="design-panel" id="design-panel-05" role="tabpanel" aria-labelledby="design-tab-05" tabindex="0">
+                <div class="design-panel-top">
+                  <span class="design-panel-number">05.</span>
+                  <span class="design-panel-counter">05 / 05</span>
+                </div>
+                <div class="design-panel-body">
+                  <div class="design-panel-copy">
+                    <span class="design-option-kicker">WEDDING MAP</span>
+                    <h3>맞춤 약도 디자인</h3>
+                    <p>복잡한 교통 및 위치 정보를 감각적이고 직관적인 웨딩 약도로 디자인합니다.</p>
+                    <div class="design-option-detail">
+                      <span>맞춤 지도 그래픽</span>
+                      <span>청첩장 삽입용</span>
+                      <span>모바일용</span>
+                    </div>
+                  </div>
+                  <figure class="design-product-image">
+                    <span class="design-image-placeholder" aria-hidden="true">GYEOTE<br><small>WEDDING MAP</small></span>
+                    <img src="assets/design/design05.jpg" alt="맞춤 약도 디자인 디자인 예시" decoding="async">
+                  </figure>
+                </div>
+                <div class="design-panel-footer">
+                  <span>DESIGNED EXCLUSIVELY FOR YOU</span>
+                  <span>맞춤 제작 · 별도 견적</span>
+                </div>
+              </article>
 
-              <h3>연회장 식권</h3>
+              <!-- 06. 웨딩 포스터 맞춤 디자인 -->
+              <article class="design-panel"
+                      id="design-panel-06"
+                      role="tabpanel"
+                      aria-labelledby="design-tab-06"
+                      tabindex="0">
 
-              <p>
-                예식의 전체적인 디자인 컨셉과 통일감을 이루는
-                맞춤 연회장 식권을 제작합니다.
-              </p>
+                <div class="design-panel-top">
+                  <span class="design-panel-number">06.</span>
+                  <span class="design-panel-counter">06 / 06</span>
+                </div>
 
-              <div class="design-option-detail">
-                <span>신랑측 · 신부측</span>
-                <span>대인 · 소인 구분</span>
-                <span>맞춤 규격 및 인쇄</span>
-              </div>
-            </article>
+                <div class="design-panel-body">
 
-            <!-- 03. X배너 -->
-            <article class="custom-design-card">
-              <span class="design-option-kicker">
-                03 · X-BANNER
-              </span>
+                  <div class="design-panel-copy">
 
-              <h3>웨딩 X배너</h3>
+                    <span class="design-option-kicker">
+                      CUSTOM WEDDING POSTER
+                    </span>
 
-              <p>
-                두 분의 사진과 메시지를 담아
-                하객을 맞이하는 웰컴 배너를 디자인합니다.
-              </p>
+                    <h3>웨딩 포스터 맞춤 디자인</h3>
 
-              <div class="design-option-detail">
-                <span>맞춤 디자인</span>
-                <span>배너 인쇄</span>
-                <span>거치대</span>
-              </div>
-            </article>
+                    <p>
+                      두 분의 사진과 이야기를 담아 세상에 단 하나뿐인
+                      웨딩 포스터를 디자인합니다.
+                      기존 디자인 컬렉션에서 선택하는 방식이 아닌,
+                      두 분의 취향과 예식 공간에 맞춰 처음부터
+                      새롭게 기획하고 제작합니다.
+                    </p>
 
-            <!-- 04. 대형 현수막 -->
-            <article class="custom-design-card">
-              <span class="design-option-kicker">
-                04 · LARGE BANNER
-              </span>
+                    <div class="design-option-detail">
+                      <span>1:1 신규 디자인</span>
+                      <span>맞춤 타이포그래피</span>
+                      <span>사진 및 컬러 연출</span>
+                      <span>웨딩 컨셉 맞춤 구성</span>
+                      <span>맞춤 규격 및 인쇄</span>
+                      <span>다양한 소재 선택</span>
+                    </div>
 
-              <h3>대형 현수막</h3>
+                  </div>
 
-              <p>
-                웨딩홀의 공간과 분위기에 맞춰
-                두 분만의 개성이 담긴 대형 현수막을 제작합니다.
-              </p>
+                  <figure class="design-product-image">
 
-              <div class="design-option-detail">
-                <span>맞춤 규격</span>
-                <span>소재 선택</span>
-                <span>대형 인쇄</span>
-              </div>
-            </article>
+                    <span class="design-image-placeholder" aria-hidden="true">
+                      GYEOTE<br>
+                      <small>CUSTOM WEDDING POSTER</small>
+                    </span>
 
-            <!-- 05. 약도 -->
-            <article class="custom-design-card">
-              <span class="design-option-kicker">
-                05 · WEDDING MAP
-              </span>
+                    <img src="assets/design/design06.jpg"
+                        alt="웨딩 포스터 맞춤 디자인 예시"
+                        decoding="async">
 
-              <h3>맞춤 약도 디자인</h3>
+                  </figure>
 
-              <p>
-                복잡한 교통 및 위치 정보를
-                감각적이고 직관적인 웨딩 약도로 디자인합니다.
-              </p>
+                </div>
 
-              <div class="design-option-detail">
-                <span>맞춤 지도 그래픽</span>
-                <span>청첩장 삽입용</span>
-                <span>모바일용</span>
-              </div>
-            </article>
+                <div class="design-panel-footer">
+                  <span>DESIGNED EXCLUSIVELY FOR YOU</span>
+                  <span>맞춤 제작 · 별도 견적</span>
+                </div>
 
+              </article>
+
+            </div>
+          </div>
+
+          <!-- 웨딩 디자인 아이덴티티 -->
+          <div class="design-signature">
+            <span class="eyebrow">ONE CONCEPT, ONE WEDDING.</span>
+            <h3>하나의 디자인으로, 두 분의 결혼식을 완성합니다.</h3>
+            <p>청첩장에서 시작해 식권, 웰컴 배너, 공간을 채우는 디자인까지.<br>두 분만의 웨딩 아이덴티티를 제안합니다.</p>
+            <span class="design-signature-brand">CUSTOM WEDDING DESIGN BY 긍지굥 STUDIO</span>
           </div>
 
           <!-- 디자인 미팅 안내 -->
