@@ -784,6 +784,10 @@ p {
   gap: 24px;
 }
 
+.handover .hand h3 {
+  margin: 0px 0 10px 0;
+}
+
 .hand {
   padding: 25px 24px;
   border-top: 1px solid var(--rose);
@@ -2085,7 +2089,7 @@ dialog::backdrop {
 
 #about .letter-grid {
   display: grid;
-  grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
   gap: 52px;
   align-items: start;
 }
@@ -2098,7 +2102,7 @@ dialog::backdrop {
 #about .letter-photo {
   position: relative;
   width: 100%;
-  max-width: 400px;
+  max-width: 320px;
   min-height: 0;
   height: auto;
   aspect-ratio: 3 / 4;
@@ -2209,9 +2213,9 @@ dialog::backdrop {
 #about .letter-content p {
   margin: 0 0 16px;
   font-family: "OlliPolli", sans-serif;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 400;
-  line-height: 1.9;
+  line-height: 1.5;
   letter-spacing: 0.01em;
   word-break: keep-all;
   color: #403b37;
@@ -2371,19 +2375,19 @@ dialog::backdrop {
   }
 
   #about .letter-content h2 {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.4;
     margin-bottom: 10px;
   }
 
   #about .letter-content p {
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.4;
     margin-bottom: 15px;
   }
 
   #about .letter-content .letter-promise {
-    font-size: 22px;
+    font-size: 17px;
     line-height:1.3;
   }
 
@@ -4311,6 +4315,177 @@ body:has(#modal.collection-view[open]) {
 
   #hero .hero-copy .actions .btn {
     font-size: 11px;
+  }
+
+}
+
+
+/* ====================================================
+   FAQ 카테고리 탭 디자인
+   ==================================================== */
+
+#faq .faq-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* 01. 카테고리 탭 영역 */
+
+#faq .faq-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+/* 02. 개별 탭 버튼 */
+
+#faq .faq-tab {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 4px 15px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+
+  color: var(--muted);
+  text-align: center;
+  cursor: pointer;
+
+  transition: color .25s ease;
+}
+
+/* 마우스 오버 */
+
+#faq .faq-tab:hover {
+  color: var(--rose-dark);
+}
+
+/* 활성화된 카테고리 */
+
+#faq .faq-tab.is-active {
+  color: var(--rose-dark);
+  font-weight: 700;
+}
+
+/* 03. 움직이는 하단 밑줄 */
+
+#faq .faq-tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+
+  width: 25%;
+  height: 2px;
+
+  background: var(--rose-dark);
+  pointer-events: none;
+
+  transform: translateX(
+    calc(var(--faq-active-index, 0) * 100%)
+  );
+
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* 04. 기존 FAQ 스타일 보완 */
+
+#faq .faq-list {
+  max-width: 100%;
+  margin: 0;
+  border-top: 0;
+}
+
+#faq .faq-panel[hidden] {
+  display: none !important;
+}
+
+#faq .faq-panel:not([hidden]) {
+  animation: faqFadeIn .3s ease both;
+}
+
+#faq .faq-panel summary {
+  padding: 17px 4px;
+}
+
+#faq .faq-panel summary::after {
+  flex-shrink: 0;
+}
+
+/* 05. 카테고리 전환 모션 */
+
+@keyframes faqFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====================================================
+   모바일 FAQ 디자인
+   ==================================================== */
+
+@media (max-width: 768px) {
+
+  #faq .faq-tabs {
+    margin-bottom: 16px;
+  }
+
+  #faq .faq-tab {
+    padding: 11px 2px 13px;
+    font-size: 13px;
+    letter-spacing: -.055em;
+  }
+
+  #faq .faq-panel summary {
+    padding: 15px 2px;
+    font-size: 14px;
+    gap: 12px;
+  }
+
+  #faq .faq-panel details p {
+    padding: 0 20px 18px 2px;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+}
+
+/* 작은 모바일 화면 대응 */
+
+@media (max-width: 360px) {
+
+  #faq .faq-tab {
+    font-size: 12px;
+  }
+
+}
+
+/* 모션 최소화 사용자 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #faq .faq-tab-indicator {
+    transition: none;
+  }
+
+  #faq .faq-panel:not([hidden]) {
+    animation: none;
   }
 
 }

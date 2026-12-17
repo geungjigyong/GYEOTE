@@ -264,5 +264,3 @@ $('#copy-booking').addEventListener('click', async () => {
 
 // 필수 항목 입력 및 개인정보 동의가 완료된 경우에만 활성화
 syncSubmitButton();
-
-
